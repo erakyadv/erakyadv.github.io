@@ -729,6 +729,121 @@ html[lang=en] .wall-cap{direction:ltr}
 .acc-s:hover:not(.on) img{filter:brightness(.8) saturate(.95)}
 @media(max-width:700px){.acc{--ah:250px;gap:6px}.acc.wide{--ah:190px}.acc-s{border-radius:12px}.acc-s.on{flex:4 1 0}.acc-s b{font-size:.9rem;padding:20px 4px 6px}}
 
+/* teacher as a brand section + presentation viewer */
+#teacher-brand .sec-head{margin-bottom:28px}
+.tb-lead{margin:10px 0 0;color:var(--muted);max-width:64ch;font-size:1.02rem;line-height:1.85}
+.tb-meta-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tb-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--fg);background:rgba(255,198,26,.09);border:1px solid rgba(255,198,26,.3)}
+.tb-pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(255,198,26,.7)}
+.tb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.bcard{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.085);border-top-color:rgba(255,198,26,.48);background:linear-gradient(155deg,rgba(22,22,26,.88),rgba(10,10,12,.94));color:var(--fg);text-align:start;cursor:pointer;padding:0;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.bcard:hover{border-color:var(--accent);box-shadow:0 28px 54px -26px rgba(255,198,26,.48),0 0 0 1px rgba(255,198,26,.28);transform:translateY(-5px)}
+.bcard-media{position:relative;aspect-ratio:10/11;overflow:hidden;background:#0e0e11;width:100%}
+.bcard-media img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.bcard:hover .bcard-media img{transform:scale(1.045)}
+.bcard-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.55) 0%,rgba(8,8,10,0) 28%,rgba(8,8,10,.15) 62%,rgba(10,10,12,.94) 100%);pointer-events:none}
+.bcard-top{position:absolute;z-index:2;top:14px;inset-inline:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.bcard-num{font-family:var(--display);font-size:1.15rem;letter-spacing:.08em;line-height:1;padding:6px 12px 4px;border-radius:999px;background:rgba(10,10,12,.76);color:var(--accent);border:1px solid rgba(255,198,26,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bcard-cnt{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:#f3f1ea;padding:6px 12px;border-radius:999px;background:rgba(10,10,12,.76);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bcard-cnt i{width:7px;height:7px;border-radius:50%;background:var(--proj-c,#ffc61a);box-shadow:0 0 10px var(--proj-c,#ffc61a)}
+.bcard-cue{position:absolute;z-index:2;bottom:14px;inset-inline-start:16px;display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(12,12,15,.82);border:1px solid rgba(255,198,26,.62);color:#ffdf70;font-size:.76rem;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .3s,background .3s,color .3s}
+.bcard-cue svg{width:14px;height:14px}
+.bcard:hover .bcard-cue{background:var(--accent);color:var(--on-accent);transform:translateY(-2px)}
+.bcard-body{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;padding:18px 20px 22px;flex:1}
+.bcard-teacher{font-size:.82rem;color:var(--accent-text);font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.bcard-teacher::before{content:"";width:18px;height:2px;background:var(--accent);border-radius:2px;flex:none}
+.bcard-title{font-family:var(--display);font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.25;color:var(--fg);margin:0}
+:root[lang="en"] .bcard-title{letter-spacing:.04em;font-size:1.95rem;line-height:1.05}
+.bcard-desc{margin:0;color:var(--muted);font-size:.9rem;line-height:1.78;flex:1}
+.bcard-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.bcard-tags span{font-size:.76rem;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);color:var(--muted)}
+.bcard-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.bcard-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,#ffe07a,var(--accent) 52%,#f0a800);color:var(--on-accent);font-weight:700;font-size:.9rem;box-shadow:0 10px 22px -10px rgba(255,198,26,.65);transition:filter .25s,box-shadow .25s}
+.bcard:hover .bcard-open{box-shadow:0 14px 28px -8px rgba(255,198,26,.85);filter:brightness(1.04)}
+.bcard-open svg{width:17px;height:17px;transition:transform .3s}
+.bcard:hover .bcard-open svg{transform:translateX(-3px)}
+:root[lang="en"] .bcard:hover .bcard-open svg{transform:translateX(3px)}
+@media(max-width:980px){.tb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.tb-grid{grid-template-columns:1fr;gap:18px}.bcard{border-radius:20px}.bcard-media{aspect-ratio:10/10.5}}
+
+/* light mode overrides for teacher brand */
+html[data-theme="light"] .tb-pill{background:rgba(255,198,26,.18);border-color:rgba(138,90,0,.32);color:#17140a}
+html[data-theme="light"] .bcard{background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(250,246,234,.88))!important;border-color:rgba(23,20,10,.12)!important;border-top-color:rgba(214,150,0,.72)!important;box-shadow:0 18px 38px -24px rgba(70,50,0,.38)!important;color:#17140a}
+html[data-theme="light"] .bcard:hover{border-color:#d49600!important;box-shadow:0 26px 48px -22px rgba(155,105,0,.42),0 0 0 1px rgba(214,150,0,.35)!important}
+html[data-theme="light"] .bcard-media::after{background:linear-gradient(180deg,rgba(8,8,10,.45) 0%,rgba(8,8,10,0) 26%,rgba(8,8,10,.06) 66%,rgba(23,20,10,.55) 100%)}
+html[data-theme="light"] .bcard-tags span{background:rgba(23,20,10,.05);border-color:rgba(23,20,10,.13);color:#4f4c40}
+html[data-theme="light"] .bcard-foot{border-top-color:rgba(23,20,10,.1)}
+
+/* presentation viewer modal */
+.pv{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;background:rgba(8,8,10,.97);color:#f3f1ea;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overscroll-behavior:contain}
+.pv.open{display:flex;animation:pvIn .28s ease-out}
+@keyframes pvIn{from{opacity:0}to{opacity:1}}
+.pv-top{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(14px,3vw,28px);background:rgba(16,16,19,.94);border-bottom:1px solid rgba(255,255,255,.1);z-index:5}
+.pv-prog{position:absolute;inset-inline-start:0;bottom:0;height:2.5px;width:0;background:linear-gradient(90deg,#ffe07a,#ffc61a,#f0a800);transition:width .18s ease-out;pointer-events:none}
+.pv-info{display:flex;align-items:center;gap:12px;min-width:0}
+.pv-badge{flex:none;font-family:var(--display);font-size:1.1rem;letter-spacing:.08em;padding:5px 11px 3px;border-radius:999px;background:rgba(255,198,26,.16);border:1px solid rgba(255,198,26,.45);color:#ffc61a;font-variant-numeric:tabular-nums}
+.pv-titles{min-width:0}
+.pv-titles strong{display:block;font-family:var(--display);font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.2;color:#f3f1ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-titles small{display:block;font-size:.78rem;color:#a6a59d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-actions{display:flex;align-items:center;gap:8px;flex:none}
+.pv-tabs{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.pv-tab{border:0;background:transparent;color:#b9b8ae;font:inherit;font-size:.8rem;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,color .2s;white-space:nowrap}
+.pv-tab svg{width:15px;height:15px}
+.pv-tab[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.pv-close{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f3f1ea;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.pv-close:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:rotate(90deg)}
+.pv-close svg{width:18px;height:18px}
+
+/* behance full-scroll mode */
+.pv-scroll{flex:1;overflow-y:auto;padding:24px clamp(10px,3vw,28px) 48px;-webkit-overflow-scrolling:touch}
+.pv-sheet{max-width:960px;margin:0 auto;border-radius:18px;overflow:hidden;background:#111114;box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08)}
+.pv-sheet figure{margin:0;position:relative;background:#141418}
+.pv-sheet img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+.pv-end{max-width:960px;margin:28px auto 0;padding:26px clamp(18px,4vw,34px);border-radius:22px;background:linear-gradient(145deg,rgba(26,26,30,.95),rgba(12,12,14,.98));border:1px solid rgba(255,198,26,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.pv-end-txt h4{margin:0 0 6px;font-family:var(--display);font-size:clamp(1.3rem,2.8vw,1.8rem);color:#f3f1ea}
+.pv-end-txt p{margin:0;color:#b9b8ae;font-size:.92rem}
+.pv-end-btns{display:flex;flex-wrap:wrap;gap:10px}
+.pv-end-btns .btn{min-height:42px;padding:0 20px;font-size:.9rem}
+.pv-end-btns .btn:not(.primary){color:#f3f1ea;border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.06)!important}
+
+/* slide-by-slide cinema mode */
+.pv-slides{flex:1;display:none;flex-direction:column;min-height:0}
+.pv.mode-slides .pv-scroll{display:none}
+.pv.mode-slides .pv-slides{display:flex}
+.pv-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px 68px;overflow:hidden}
+.pv-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1);user-select:none;-webkit-user-drag:none}
+.pv-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,198,26,.45);background:rgba(12,12,14,.78);color:#ffc61a;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,color .2s,transform .2s;z-index:3}
+.pv-nav:hover{background:var(--accent);color:var(--on-accent);transform:translateY(-50%) scale(1.06)}
+.pv-nav svg{width:22px;height:22px}
+.pv-prev{left:14px}
+.pv-next{right:14px}
+.pv-strip-wrap{flex:none;background:rgba(14,14,17,.94);border-top:1px solid rgba(255,255,255,.09);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.pv-strip{display:flex;gap:8px;overflow-x:auto;justify-content:center;scrollbar-width:thin;padding-bottom:2px}
+.pv-th{position:relative;flex:none;width:62px;height:72px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#1b1b1f;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s,transform .2s}
+.pv-th img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.pv-th b{position:absolute;bottom:3px;inset-inline-end:4px;font-family:var(--display);font-size:.72rem;line-height:1;padding:2px 5px;border-radius:4px;background:rgba(0,0,0,.78);color:#fff}
+.pv-th:hover{opacity:.88}
+.pv-th.on{opacity:1;border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px -6px rgba(255,198,26,.65)}
+.pv-th.on b{background:var(--accent);color:var(--on-accent)}
+body.pv-open .wa-fab{opacity:0;pointer-events:none}
+@media(max-width:720px){
+  .pv-top{flex-wrap:wrap;padding:10px 12px;gap:8px}
+  .pv-info{flex:1 1 100%;justify-content:space-between}
+  .pv-actions{width:100%;justify-content:space-between}
+  .pv-titles small{display:none}
+  .pv-tab{padding:5px 10px;font-size:.74rem}
+  .pv-close{width:36px;height:36px}
+  .pv-scroll{padding:12px 8px 34px}
+  .pv-sheet{border-radius:12px}
+  .pv-stage{padding:12px 10px}
+  .pv-nav{width:38px;height:38px;top:auto;bottom:14px;transform:none}
+  .pv-nav:hover{transform:none}
+  .pv-prev{left:14px}
+  .pv-next{right:14px}
+  .pv-strip{justify-content:flex-start}
+  .pv-th{width:52px;height:60px}
+}
+
 </style>
 </head>
 <body>
@@ -738,6 +853,7 @@ html[lang=en] .wall-cap{direction:ltr}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="ERAKY ADV"><i></i><span>ERAKY ADV</span></a>
     <nav>
+      <a class="lnk" href="#teacher-brand"><span class="ar">المدرس براند</span><span class="en">Teacher Brand</span></a>
       <a class="lnk" href="#work"><span class="ar">الأعمال</span><span class="en">Work</span></a>
       <a class="lnk" href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a>
       <a class="lnk" href="#about"><span class="ar">عني</span><span class="en">About</span></a>
@@ -821,6 +937,105 @@ html[lang=en] .wall-cap{direction:ltr}
         <h2 class="tag-h"><span class="ar">لمحة سريعة من شغلي</span><span class="en">A quick look at my work</span></h2>
       </div>
       <div class="wall"></div>
+    </section>
+
+    <section id="teacher-brand">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="ar">مشاريع متكاملة · برزنتيشن</span><span class="en">Full Case Studies · Presentations</span></span>
+        <h2 class="tag-h"><span class="ar">المدرس براند</span><span class="en">Teacher as a Brand</span></h2>
+        <p class="tb-lead">
+          <span class="ar">مش مجرد تصميم منفصل.. هنا بنحول المدرس لـ «براند» متكامل بهوية واضحة، ألوان مميزة، وأسلوب بصري يخلي الطالب يعرفك من أول ثانية. اضغط على أي مشروع لاستعراض البرزنتيشن كامل.</span>
+          <span class="en">Not just isolated designs—here we turn a teacher into a complete brand with a distinct identity, signature palette, and visual language students recognize in a second. Click any project to explore the full presentation.</span>
+        </p>
+        <div class="tb-meta-strip">
+          <span class="tb-pill"><i></i><span class="ar">3 برزنتيشنز كاملة</span><span class="en">3 Full Presentations</span></span>
+          <span class="tb-pill"><i></i><span class="ar">27 شريحة احترافية</span><span class="en">27 Curated Slides</span></span>
+          <span class="tb-pill"><i></i><span class="ar">عرض Behance تفاعلي</span><span class="en">Interactive Behance Viewer</span></span>
+        </div>
+      </div>
+
+      <div class="tb-grid">
+        <button class="bcard" type="button" data-brand="under-control" style="--proj-c:#84ff1f">
+          <div class="bcard-media">
+            <img src="assets/img/brands/under-control/cover.webp" alt="الانجلش تحت السيطرة — مستر محمود مسعود" loading="lazy" decoding="async">
+            <div class="bcard-top">
+              <span class="bcard-num">01</span>
+              <span class="bcard-cnt"><i></i><span class="ar">8 شرائح</span><span class="en">8 Slides</span></span>
+            </div>
+            <span class="bcard-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg><span class="ar">برزنتيشن كامل</span><span class="en">Full Case Study</span></span>
+          </div>
+          <div class="bcard-body">
+            <span class="bcard-teacher"><span class="ar">مستر محمود مسعود · موسم 2027</span><span class="en">Mr. Mahmoud Masoud · Season 2027</span></span>
+            <h3 class="bcard-title"><span class="ar">الانجلش تحت السيطرة</span><span class="en">UNDER CONTROL</span></h3>
+            <p class="bcard-desc">
+              <span class="ar">خمس محاضرات.. ألبوم واحد. هوية بصرية جريئة مبنية على فكرة الألبوم الموسيقي بألوان نيون لايم وطاقة شبابية تخطف انتباه الطالب من أول نظرة.</span>
+              <span class="en">Five lectures.. one album. A bold visual identity built around a music-album tracklist concept with high-contrast neon lime energy.</span>
+            </p>
+            <div class="bcard-tags">
+              <span><span class="ar">ألبوم محاضرات</span><span class="en">Lecture Album</span></span>
+              <span><span class="ar">هوية حملة</span><span class="en">Campaign Identity</span></span>
+              <span><span class="ar">سوشيال ميديا</span><span class="en">Social Media</span></span>
+            </div>
+            <div class="bcard-foot">
+              <span class="bcard-open"><span class="ar">استعراض البرزنتيشن كامل</span><span class="en">View Full Presentation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+            </div>
+          </div>
+        </button>
+
+        <button class="bcard" type="button" data-brand="prof-english" style="--proj-c:#98e64e">
+          <div class="bcard-media">
+            <img src="assets/img/brands/prof-english/cover.webp" alt="بروف انجلش — مستر سيد مصطفى" loading="lazy" decoding="async">
+            <div class="bcard-top">
+              <span class="bcard-num">02</span>
+              <span class="bcard-cnt"><i></i><span class="ar">8 شرائح</span><span class="en">8 Slides</span></span>
+            </div>
+            <span class="bcard-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg><span class="ar">برزنتيشن كامل</span><span class="en">Full Case Study</span></span>
+          </div>
+          <div class="bcard-body">
+            <span class="bcard-teacher"><span class="ar">مستر سيد مصطفى · موسم 2027</span><span class="en">Mr. Sayed Mostafa · Season 2027</span></span>
+            <h3 class="bcard-title"><span class="ar">بروف انجلش</span><span class="en">PROF ENGLISH</span></h3>
+            <p class="bcard-desc">
+              <span class="ar">ثمانية ثمبنيل.. بتخلي الطالب يضغط. نظام بصري موحد لقناة اليوتيوب بإضاءة زمردية وتكوين سينمائي يرفع نسبة النقر والمشاهدة.</span>
+              <span class="en">Eight thumbnails built to get clicked. A unified YouTube visual system with emerald lighting and cinematic typography for high CTR.</span>
+            </p>
+            <div class="bcard-tags">
+              <span><span class="ar">ثامبنيلز يوتيوب</span><span class="en">YouTube Thumbnails</span></span>
+              <span><span class="ar">نظام بصري</span><span class="en">Visual System</span></span>
+              <span><span class="ar">موسم 2027</span><span class="en">Season 2027</span></span>
+            </div>
+            <div class="bcard-foot">
+              <span class="bcard-open"><span class="ar">استعراض البرزنتيشن كامل</span><span class="en">View Full Presentation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+            </div>
+          </div>
+        </button>
+
+        <button class="bcard" type="button" data-brand="english-channel" style="--proj-c:#23a866">
+          <div class="bcard-media">
+            <img src="assets/img/brands/english-channel/cover.webp" alt="ذا انجلش تشانل — مستر سيد مصطفى" loading="lazy" decoding="async">
+            <div class="bcard-top">
+              <span class="bcard-num">03</span>
+              <span class="bcard-cnt"><i></i><span class="ar">11 شريحة</span><span class="en">11 Slides</span></span>
+            </div>
+            <span class="bcard-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg><span class="ar">برزنتيشن كامل</span><span class="en">Full Case Study</span></span>
+          </div>
+          <div class="bcard-body">
+            <span class="bcard-teacher"><span class="ar">مستر سيد مصطفى · بروف انجلش</span><span class="en">Mr. Sayed Mostafa · Prof English</span></span>
+            <h3 class="bcard-title"><span class="ar">ذا انجلش تشانل</span><span class="en">THE ENGLISH CHANNEL</span></h3>
+            <p class="bcard-desc">
+              <span class="ar">كل درس.. حلقة تستاهل الضغطة. برزنتيشن كامل لهوية القناة التعليمية (15 تصميم · 4 قوائم تشغيل) بطابع تحريري فخم يجمع اليوتيوب والسوشيال.</span>
+              <span class="en">Every lesson is an episode worth clicking. A full channel identity (15 artworks · 4 playlists) blending editorial warmth across YouTube and social.</span>
+            </p>
+            <div class="bcard-tags">
+              <span><span class="ar">هوية قناة</span><span class="en">Channel Identity</span></span>
+              <span><span class="ar">15 تصميم</span><span class="en">15 Artworks</span></span>
+              <span><span class="ar">4 قوائم تشغيل</span><span class="en">4 Playlists</span></span>
+            </div>
+            <div class="bcard-foot">
+              <span class="bcard-open"><span class="ar">استعراض البرزنتيشن كامل</span><span class="en">View Full Presentation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+            </div>
+          </div>
+        </button>
+      </div>
     </section>
 
     <section id="work">
@@ -977,6 +1192,37 @@ html[lang=en] .wall-cap{direction:ltr}
 
 <a class="wa-fab" id="waFab" href="https://wa.me/201000365504" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"></path></svg><span><span class="ar">كلمني واتساب</span><span class="en">Chat on WhatsApp</span></span></a>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="gallery"><button class="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><button class="lb-p" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><img alt=""><button class="lb-n" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button><div class="lb-c"></div></div>
+<div class="pv" id="pview" role="dialog" aria-modal="true" aria-label="Presentation Viewer">
+  <div class="pv-top">
+    <div class="pv-info">
+      <span class="pv-badge" id="pvCount" dir="ltr">01 / 08</span>
+      <div class="pv-titles">
+        <strong id="pvTitle"></strong>
+        <small id="pvSub"></small>
+      </div>
+    </div>
+    <div class="pv-actions">
+      <div class="pv-tabs" role="group" aria-label="View mode">
+        <button class="pv-tab" type="button" data-mode="scroll" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="7" rx="1.5"></rect><rect x="4" y="14" width="16" height="7" rx="1.5"></rect></svg><span class="ar">تصفح كامل</span><span class="en">Full Scroll</span></button>
+        <button class="pv-tab" type="button" data-mode="slides" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8M12 18v3"></path></svg><span class="ar">شريحة بشريحة</span><span class="en">Slides</span></button>
+      </div>
+      <button class="pv-close" id="pvClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div class="pv-prog" id="pvProg"></div>
+  </div>
+  <div class="pv-scroll" id="pvScroll">
+    <div class="pv-sheet" id="pvSheet"></div>
+    <div class="pv-end" id="pvEnd"></div>
+  </div>
+  <div class="pv-slides" id="pvSlides">
+    <div class="pv-stage" id="pvStage">
+      <button class="pv-nav pv-prev" id="pvPrev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <img id="pvImg" alt="">
+      <button class="pv-nav pv-next" id="pvNext" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+    </div>
+    <div class="pv-strip-wrap"><div class="pv-strip" id="pvStrip"></div></div>
+  </div>
+</div>
 <div class="pbar" aria-hidden="true"><i id="pbarFill"></i></div>
 <footer>
   <div class="wrap">
@@ -1259,7 +1505,7 @@ var icon='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="
   var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!calm&&'IntersectionObserver' in window){
     var vh=window.innerHeight||800, pend=[];
-    var tags=document.querySelectorAll('.sec-head,.block h3,.svc li,.about>*,.contact>*,.row,.stat');
+    var tags=document.querySelectorAll('.sec-head,.block h3,.svc li,.about>*,.contact>*,.row,.stat,.bcard');
     tags.forEach(function(el){ if(el.getBoundingClientRect().top>vh*0.9) pend.push(el); });
     document.querySelectorAll('.grid').forEach(function(g){
       [].forEach.call(g.children,function(el,i){
@@ -1472,7 +1718,7 @@ var icon='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="
   /* 3D tilt + gold glint on cards (mouse only) */
   (function(){
     if(calm||!window.matchMedia||!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    var sel='.wcard,.step,button.deck,.pay,.cc,li.rv';
+    var sel='.wcard,.step,button.deck,.pay,.cc,li.rv,.bcard';
     function bind(el){
       if(el.__t) return; el.__t=1;
       if(getComputedStyle(el).position==='static') el.style.position='relative';
@@ -1672,7 +1918,7 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
   function sChime(){ mouseClick(); }
   document.addEventListener('pointerover',function(e){
     if(!snd.on||e.pointerType==='touch'||!e.target.closest) return;
-    var el=e.target.closest('.btn,.chip,.brand,.lnk,.fchip,.l,.ph.filled,.stat');
+    var el=e.target.closest('.btn,.chip,.brand,.lnk,.fchip,.l,.ph.filled,.stat,.bcard');
     if(!el||el===snd.lastEl) return;
     snd.lastEl=el;
     sHover();
@@ -1682,7 +1928,7 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
   });
   document.addEventListener('click',function(e){
     if(!snd.on||!e.target.closest) return;
-    var b=e.target.closest('.btn,.chip,.brand,.lnk');
+    var b=e.target.closest('.btn,.chip,.brand,.lnk,.bcard,.pv-tab,.pv-nav,.pv-close');
     if(!b||b===sb) return;
     if(b.classList.contains('chip')) sSwoosh(); else if(b.classList.contains('copy')) sOk(); else sClick();
   });
@@ -1692,6 +1938,126 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
     try{localStorage.setItem('eraky-snd',snd.on?'1':'0')}catch(e){}
     if(snd.on&&ensure()) sChime();
   });
+
+  /* teacher as a brand presentation viewer */
+  (function(){
+    var pv=document.getElementById('pview'); if(!pv) return;
+    var BRANDS=[
+      {id:'under-control',ar:'الانجلش تحت السيطرة',en:'UNDER CONTROL',subAr:'مستر محمود مسعود · موسم 2027',subEn:'Mr. Mahmoud Masoud · Season 2027',count:8},
+      {id:'prof-english',ar:'بروف انجلش',en:'PROF ENGLISH',subAr:'مستر سيد مصطفى · موسم 2027',subEn:'Mr. Sayed Mostafa · Season 2027',count:8},
+      {id:'english-channel',ar:'ذا انجلش تشانل',en:'THE ENGLISH CHANNEL',subAr:'مستر سيد مصطفى · بروف انجلش',subEn:'Mr. Sayed Mostafa · Prof English',count:11}
+    ];
+    var titleEl=document.getElementById('pvTitle'), subEl=document.getElementById('pvSub'), countEl=document.getElementById('pvCount'), progEl=document.getElementById('pvProg');
+    var scrollEl=document.getElementById('pvScroll'), sheetEl=document.getElementById('pvSheet'), endEl=document.getElementById('pvEnd');
+    var imgEl=document.getElementById('pvImg'), stripEl=document.getElementById('pvStrip'), stageEl=document.getElementById('pvStage');
+    var tabs=pv.querySelectorAll('.pv-tab');
+    var cur=null, idx=0, mode='scroll', thumbs=[];
+    function pad(n){return (n<10?'0':'')+n}
+    function slideSrc(id,i){return 'assets/img/brands/'+id+'/'+pad(i+1)+'.webp'}
+    function byId(id){for(var i=0;i<BRANDS.length;i++) if(BRANDS[i].id===id) return i; return 0}
+    function updateMeta(){
+      if(!cur) return;
+      titleEl.innerHTML='<span class="ar">'+cur.ar+'</span><span class="en">'+cur.en+'</span>';
+      subEl.innerHTML='<span class="ar">'+cur.subAr+'</span><span class="en">'+cur.subEn+'</span>';
+      countEl.textContent=pad(idx+1)+' / '+pad(cur.count);
+    }
+    function setProg(p){ progEl.style.width=Math.max(0,Math.min(100,p))+'%'; }
+    function setSlide(i){
+      if(!cur) return;
+      idx=(i+cur.count)%cur.count;
+      imgEl.src=slideSrc(cur.id,idx);
+      imgEl.alt=cur.en+' - '+pad(idx+1);
+      countEl.textContent=pad(idx+1)+' / '+pad(cur.count);
+      setProg(((idx+1)/cur.count)*100);
+      thumbs.forEach(function(t,k){
+        var on=(k===idx);
+        t.classList.toggle('on',on);
+        if(on&&t.scrollIntoView) t.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+      });
+    }
+    function setMode(m){
+      mode=m;
+      pv.classList.toggle('mode-slides',m==='slides');
+      tabs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-mode')===m?'true':'false')});
+      if(m==='slides'){ setSlide(idx); }
+      else { syncScrollProgress(); }
+    }
+    function syncScrollProgress(){
+      if(!cur||mode!=='scroll') return;
+      var max=scrollEl.scrollHeight-scrollEl.clientHeight;
+      var p=(max>200&&scrollEl.scrollTop>4)?(scrollEl.scrollTop/max)*100:0;
+      setProg(p);
+      var best=0;
+      if(scrollEl.scrollTop>20){
+        var figs=sheetEl.children, mid=scrollEl.scrollTop+scrollEl.clientHeight*.38;
+        for(var i=0;i<figs.length;i++){
+          if(figs[i].offsetHeight>40&&figs[i].offsetTop<=mid) best=i;
+        }
+      }
+      idx=best;
+      countEl.textContent=pad(idx+1)+' / '+pad(cur.count);
+    }
+    function openBrand(id){
+      var bi=byId(id); cur=BRANDS[bi]; idx=0;
+      var next=BRANDS[(bi+1)%BRANDS.length];
+      var sh='', th='';
+      for(var i=0;i<cur.count;i++){
+        var src=slideSrc(cur.id,i);
+        sh+='<figure><img src="'+src+'" alt="'+cur.en+' '+pad(i+1)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"></figure>';
+        th+='<button class="pv-th'+(i===0?' on':'')+'" type="button" data-i="'+i+'" aria-label="Slide '+(i+1)+'"><img src="'+src+'" alt="" loading="lazy" decoding="async"><b>'+pad(i+1)+'</b></button>';
+      }
+      sheetEl.innerHTML=sh;
+      stripEl.innerHTML=th;
+      thumbs=[].slice.call(stripEl.querySelectorAll('.pv-th'));
+      thumbs.forEach(function(btn){
+        btn.addEventListener('click',function(){ setSlide(parseInt(btn.getAttribute('data-i'),10)||0) });
+      });
+      var waMsg=encodeURIComponent('السلام عليكم يا إبراهيم، شفت برزنتيشن "'+cur.ar+'" في سيشن المدرس براند وعايز نعمل براند احترافي زي ده.');
+      endEl.innerHTML='<div class="pv-end-txt"><h4><span class="ar">عجبك الاستايل ده؟ خلّينا نبني براندك الخاص</span><span class="en">Like this direction? Let\'s build your brand</span></h4>'+
+        '<p><span class="ar">نقدر نعملك هوية متكاملة للمدرس من اللوجو والأغلفة لحد ثامبنيلز اليوتيوب والسوشيال.</span><span class="en">We build complete teacher brands from logo and book covers to YouTube thumbnails and social systems.</span></p></div>'+
+        '<div class="pv-end-btns">'+
+        '<a class="btn primary" href="https://wa.me/201000365504?text='+waMsg+'" target="_blank" rel="noopener"><span class="ar">اطلب براندك على واتساب</span><span class="en">Start on WhatsApp</span></a>'+
+        '<button class="btn" type="button" id="pvNextProj"><span class="ar">المشروع التالي: '+next.ar+'</span><span class="en">Next: '+next.en+'</span></button>'+
+        '</div>';
+      var np=document.getElementById('pvNextProj');
+      if(np) np.addEventListener('click',function(){ openBrand(next.id) });
+      updateMeta();
+      scrollEl.scrollTop=0;
+      setMode('scroll');
+      pv.classList.add('open');
+      document.body.classList.add('pv-open');
+      document.documentElement.style.overflow='hidden';
+      requestAnimationFrame(syncScrollProgress);
+    }
+    function closeBrand(){
+      pv.classList.remove('open');
+      document.body.classList.remove('pv-open');
+      document.documentElement.style.overflow='';
+    }
+    document.querySelectorAll('.bcard[data-brand]').forEach(function(card){
+      card.addEventListener('click',function(){ openBrand(card.getAttribute('data-brand')) });
+    });
+    document.getElementById('pvClose').addEventListener('click',closeBrand);
+    tabs.forEach(function(b){ b.addEventListener('click',function(){ setMode(b.getAttribute('data-mode')) }) });
+    document.getElementById('pvPrev').addEventListener('click',function(){ setSlide(idx-1) });
+    document.getElementById('pvNext').addEventListener('click',function(){ setSlide(idx+1) });
+    scrollEl.addEventListener('scroll',syncScrollProgress,{passive:true});
+    document.addEventListener('keydown',function(e){
+      if(!pv.classList.contains('open')) return;
+      if(e.key==='Escape'){ closeBrand(); return; }
+      if(mode==='slides'){
+        if(e.key==='ArrowRight') setSlide(idx+(root.dir==='rtl'?-1:1));
+        else if(e.key==='ArrowLeft') setSlide(idx+(root.dir==='rtl'?1:-1));
+      }
+    });
+    var sx=null;
+    stageEl.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX }, {passive:true});
+    stageEl.addEventListener('touchend',function(e){
+      if(sx===null) return;
+      var dx=e.changedTouches[0].clientX-sx; sx=null;
+      if(Math.abs(dx)>45) setSlide(idx+(dx<0?1:-1));
+    });
+  })();
 
   /* copy buttons */
   document.querySelectorAll('.copy').forEach(function(b){
