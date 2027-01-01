@@ -445,21 +445,21 @@ main#top{--px:50%}
 @media (max-width:520px){.block h3{white-space:normal;border-radius:20px;width:fit-content}}
 /* phone header and hero alignment (desktop untouched) */
 @media (max-width:600px){
-  header.bar .wrap{padding-block:10px;gap:8px}
-  .brand{font-size:1.2rem;white-space:nowrap;flex:none;gap:8px}
-  .brand i{width:10px;height:10px}
-  nav{gap:6px;flex:none}
-  nav .btn{white-space:nowrap;min-height:40px;font-size:.88rem}
-  nav .btn.primary{padding:0 16px}
-  nav .btn.lang{min-width:40px;height:40px;padding:0 10px;font-size:.88rem}
-  nav .btn.snd{width:40px;min-width:40px;padding:0}
-  nav .btn.snd svg{width:18px;height:18px}
+  header.bar .wrap{padding-block:9px;gap:6px}
+  .brand{font-size:1.06rem;white-space:nowrap;flex:none;gap:6px}
+  .brand i{width:9px;height:9px}
+  nav{gap:5px;flex:none}
+  nav .btn{white-space:nowrap;min-height:36px;font-size:.8rem}
+  nav .btn.primary{padding:0 12px}
+  nav .btn.lang{min-width:34px;height:36px;padding:0 7px;font-size:.78rem}
+  nav .btn.snd{width:34px;min-width:34px;height:36px;padding:0}
+  nav .btn.snd svg{width:16px;height:16px}
 }
 @media (max-width:360px){
-  nav .btn.primary{padding:0 12px;font-size:.82rem}
-  nav .btn.lang{min-width:36px;height:36px;padding:0 8px}
-  nav .btn.snd{width:36px;min-width:36px}
-  .brand{font-size:1.05rem}
+  nav .btn.primary{padding:0 10px;font-size:.74rem}
+  nav .btn.lang{min-width:30px;height:32px;padding:0 5px;font-size:.72rem}
+  nav .btn.snd{width:30px;min-width:30px;height:32px}
+  .brand{font-size:.96rem}
 }
 @media (max-width:1000px){
   .hero>div:first-child{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -964,6 +964,58 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
   .rv-wa{width:100%}
 }
 
+/* mobile smart quick-nav bar (shown <=760px where desktop links hide) */
+.mnav{display:none}
+@media(max-width:760px){
+  .mnav{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px 14px 9px;border-top:1px solid color-mix(in srgb,var(--accent) 16%,var(--line));background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-overflow-scrolling:touch}
+  .mnav::-webkit-scrollbar{display:none}
+  .mnav a{flex:none;text-decoration:none;font-size:.78rem;font-weight:600;color:var(--muted);padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);background:color-mix(in srgb,var(--fg) 4%,transparent);white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+  .mnav a.act{background:linear-gradient(135deg,#ffe24a,#ffd21f 55%,#ffc400);border-color:transparent;color:#141000;box-shadow:0 6px 14px -8px rgba(255,210,31,.75)}
+  html[data-theme="light"] .mnav a:not(.act){background:rgba(255,255,255,.78);border-color:rgba(23,20,10,.15);color:#3a372d}
+}
+
+/* hero availability badge + share toast + back-to-top */
+.hero-top-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:4px}
+.avail-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;font-size:.78rem;font-weight:700;color:#d6ffe4;background:rgba(37,211,102,.13);border:1px solid rgba(37,211,102,.42);letter-spacing:.01em}
+.avail-pill i{width:8px;height:8px;border-radius:50%;background:#25d366;box-shadow:0 0 0 0 rgba(37,211,102,.7);animation:availPulse 2.1s ease-out infinite;flex:none}
+@keyframes availPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.75)}70%{box-shadow:0 0 0 8px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:1000px){.hero-top-meta{justify-content:center}}
+.top-fab{position:fixed;z-index:58;bottom:20px;inset-inline-start:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,198,26,.48);background:rgba(14,14,17,.86);color:#ffc61a;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 26px -10px rgba(0,0,0,.75);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .28s,transform .28s,background .2s,color .2s}
+.top-fab.show{opacity:1;transform:none;pointer-events:auto}
+.top-fab:hover{background:var(--accent);color:var(--on-accent);transform:translateY(-3px)}
+.top-fab svg{width:20px;height:20px}
+html[data-theme="light"] .top-fab{background:rgba(255,255,255,.92);color:#8a5a00;border-color:rgba(180,125,0,.55);box-shadow:0 12px 24px -10px rgba(70,50,0,.4)}
+html[data-theme="light"] .top-fab:hover{background:var(--accent);color:#17140a}
+body.pv-open .top-fab,body.rv-open .top-fab,body:has(.lb.open) .top-fab{opacity:0!important;pointer-events:none!important}
+.toast{position:fixed;z-index:140;left:50%;bottom:28px;transform:translate(-50%,16px);padding:10px 20px;border-radius:999px;background:linear-gradient(135deg,#ffe07a,var(--accent) 52%,#f0a800);color:#17140a;font-weight:700;font-size:.88rem;box-shadow:0 16px 34px -10px rgba(255,198,26,.7);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* teacher brand packages section */
+.pkg-lead{margin:10px 0 0;color:var(--muted);max-width:62ch;font-size:1.02rem;line-height:1.85}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.pkg{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px 24px 24px;border-radius:26px;border:1px solid rgba(255,255,255,.09);border-top-color:rgba(255,198,26,.45);background:linear-gradient(155deg,rgba(22,22,26,.86),rgba(10,10,12,.92));transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+.pkg:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 26px 50px -26px rgba(255,198,26,.48)}
+.pkg.feat{border-color:rgba(255,198,26,.65);background:linear-gradient(155deg,rgba(34,29,14,.86),rgba(12,12,14,.95));box-shadow:0 26px 56px -28px rgba(255,198,26,.52),0 0 0 1px rgba(255,198,26,.25)}
+.pkg-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(255,198,26,.14);border:1px solid rgba(255,198,26,.42);color:#ffd95e}
+.pkg.feat .pkg-badge{background:linear-gradient(135deg,#ffe07a,var(--accent) 52%,#f0a800);border-color:transparent;color:#17140a}
+.pkg-head h3{font-family:var(--display);font-size:clamp(1.45rem,2.2vw,1.85rem);line-height:1.25;margin:6px 0 4px;color:var(--fg)}
+:root[lang="en"] .pkg-head h3{letter-spacing:.04em;font-size:1.95rem}
+.pkg-sub{margin:0;color:var(--muted);font-size:.88rem;line-height:1.7}
+.pkg-list{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:10px;flex:1}
+.pkg-list li{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;line-height:1.6;color:var(--fg)}
+.pkg-list li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--accent)}
+.pkg-foot{padding-top:16px;margin-top:6px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px}
+.pkg-note{font-size:.76rem;color:var(--muted);text-align:center}
+.pkg .btn{width:100%;min-height:44px}
+html[data-theme="light"] .pkg{background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(250,246,234,.88))!important;border-color:rgba(23,20,10,.12)!important;border-top-color:rgba(214,150,0,.72)!important;box-shadow:0 18px 38px -24px rgba(70,50,0,.38)!important;color:#17140a}
+html[data-theme="light"] .pkg.feat{background:linear-gradient(155deg,#fffbf0,#faf0d2)!important;border-color:#d49600!important;box-shadow:0 24px 48px -22px rgba(175,120,0,.45),0 0 0 1px rgba(214,150,0,.35)!important}
+html[data-theme="light"] .pkg-badge{background:rgba(255,198,26,.22);border-color:rgba(138,90,0,.36);color:#6e4700}
+html[data-theme="light"] .pkg.feat .pkg-badge{color:#17140a}
+html[data-theme="light"] .pkg-list{border-top-color:rgba(23,20,10,.1)}
+html[data-theme="light"] .pkg-list li svg{color:#b57b00}
+html[data-theme="light"] .pkg-foot{border-top-color:rgba(23,20,10,.1)}
+@media(max-width:960px){.pkg-grid{grid-template-columns:1fr;gap:16px}.pkg{padding:22px 20px 20px;border-radius:22px}}
+
 </style>
 </head>
 <body>
@@ -976,13 +1028,22 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
       <a class="lnk" href="#teacher-brand"><span class="ar">المدرس براند</span><span class="en">Teacher Brand</span></a>
       <a class="lnk" href="#cinema-covers"><span class="ar">ريلز الأغلفة</span><span class="en">Cover Reels</span></a>
       <a class="lnk" href="#work"><span class="ar">الأعمال</span><span class="en">Work</span></a>
+      <a class="lnk" href="#packages"><span class="ar">الباقات</span><span class="en">Packages</span></a>
       <a class="lnk" href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a>
-      <a class="lnk" href="#about"><span class="ar">عني</span><span class="en">About</span></a>
-      <a class="btn primary" href="#contact"><span class="ar">تواصل معي</span><span class="en">Contact</span></a>
+      <a class="btn primary" href="#order"><span class="ar">اطلب الآن</span><span class="en">Order Now</span></a>
+      <button class="btn lang snd" id="shareBtn" type="button" aria-label="Share / مشاركة" title="مشاركة الموقع · Share"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg></button>
       <button class="btn lang snd" id="themeBtn" type="button" aria-label="Theme / الوضع" title="الوضع الفاتح / الداكن · Light / Dark"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor"></path></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"></circle><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"></path></g></svg></button>
       <button class="btn lang snd" id="sndBtn" type="button" aria-pressed="false" aria-label="Sound" title="صوت / Sound"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><g class="on" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16 9a4 4 0 0 1 0 6"></path><path d="M18.5 6.5a8 8 0 0 1 0 11"></path></g><g class="off" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"></path></g></svg></button>
       <button class="btn lang" id="langBtn" type="button" aria-label="Language / اللغة"><span class="ar">EN</span><span class="en">عربي</span></button>
     </nav>
+  </div>
+  <div class="mnav" id="mnav" aria-label="Quick navigation">
+    <a href="#teacher-brand"><span class="ar">المدرس براند</span><span class="en">Teacher Brand</span></a>
+    <a href="#cinema-covers"><span class="ar">ريلز الأغلفة</span><span class="en">Cover Reels</span></a>
+    <a href="#work"><span class="ar">الأعمال</span><span class="en">Work</span></a>
+    <a href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a>
+    <a href="#packages"><span class="ar">الباقات</span><span class="en">Packages</span></a>
+    <a href="#order"><span class="ar">اطلب الآن</span><span class="en">Order</span></a>
   </div>
 </header>
 
@@ -990,7 +1051,10 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
   <div class="wrap">
     <div class="hero">
       <div>
-        <span class="eyebrow"><span class="ar">ERAKY ADV · الزقازيق، مصر</span><span class="en">ERAKY ADV · Zagazig, Egypt</span></span>
+        <div class="hero-top-meta">
+          <span class="avail-pill"><i></i><span class="ar">متاح لحجوزات موسم 2027</span><span class="en">Open for 2027 Season</span></span>
+          <span class="eyebrow"><span class="ar">ERAKY ADV · الزقازيق، مصر</span><span class="en">ERAKY ADV · Zagazig, Egypt</span></span>
+        </div>
         <h1 dir="ltr">ERAKY <em>ADV</em></h1>
         <div class="tagline" dir="ltr">BE BRAND .. NOT TREND</div>
         <p class="lead">
@@ -998,7 +1062,8 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
           <span class="en">Book covers, study notes, social media designs and appreciation certificates for teachers and learning centers, working in the Egyptian education market since 2019.</span>
         </p>
         <div class="cta">
-          <a class="btn primary" href="#work"><span class="ar">شاهد الأعمال</span><span class="en">See the work</span></a>
+          <a class="btn primary" href="#teacher-brand"><span class="ar">المدرس براند</span><span class="en">Teacher Brand</span></a>
+          <a class="btn" href="#work"><span class="ar">معرض الأعمال</span><span class="en">Portfolio</span></a>
           <a class="btn" href="https://wa.me/201000365504" target="_blank" rel="noopener"><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
         </div>
       </div>
@@ -1326,7 +1391,7 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span><h3><span class="ar">سوشيال ميديا للمدرسين</span><span class="en">Social media for teachers</span></h3><p><span class="ar">بوستات وإعلانات وصور مصغرة بأسلوب واحد ثابت يعرّف الطلاب بصفحة المدرّس.</span><span class="en">Posts, ads and thumbnails in one consistent style that students recognize.</span></p></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.5L8 21l4-2 4 2-1-7.5"></path></svg></span><h3><span class="ar">شهادات التقدير</span><span class="en">Appreciation certificates</span></h3><p><span class="ar">شهادات تكريم للطلاب المتفوقين جاهزة للطباعة بأسماء وبيانات كل مدرّس.</span><span class="en">Print-ready certificates for top students, with each teacher's names and details.</span></p></li>
         <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9L12 3z"></path></svg></span><h3><span class="ar">اللوجو والهوية البصرية</span><span class="en">Logo and brand identity</span></h3><p><span class="ar">شعار وألوان وخطوط تجعل علامتك التعليمية واضحة في كل مكان.</span><span class="en">A logo, colors and fonts that keep your educational brand clear everywhere.</span></p></li>
-        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"></path></svg></span><h3><span class="ar">تصميم بالذكاء الاصطناعي</span><span class="en">AI-assisted visuals</span></h3><p><span class="ar">صور وفيديوهات قصيرة بأدوات الذكاء الاصطناعي لمحتوى يلفت الانتباه.</span><span class="en">Images and short videos made with AI tools for content that gets noticed.</span></p></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></span><h3><span class="ar">ريلز سينمائية وموشن AI</span><span class="en">Cinematic Cover Reels &amp; AI</span></h3><p><span class="ar">عروض ريلز سينمائية للأغلفة والبراند بالصوت والمؤثرات وأدوات الذكاء الاصطناعي لإطلاق يخطف الانتباه.</span><span class="en">Cinematic 9:16 cover showcase reels and AI-powered visuals with sound design for high-impact launches.</span></p></li>
       </ul>
     </section>
 
@@ -1360,18 +1425,85 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
       </div>
     </section>
 
+    <section id="packages">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="ar">باقات مصممة للمدرسين</span><span class="en">Tailored Teacher Packages</span></span>
+        <h2 class="tag-h wrap-ok"><span class="ar">باقات المدرس براند</span><span class="en">Teacher Brand Packages</span></h2>
+        <p class="pkg-lead">
+          <span class="ar">اختار الباقة المناسبة لحجم شغلك وموسمك، وابعثلنا على واتساب عشان نحددلك التفاصيل وخطّة التنفيذ والسعر المناسب فوراً.</span>
+          <span class="en">Pick the package that matches your season goals, and message us on WhatsApp for a tailored quote and timeline right away.</span>
+        </p>
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg">
+          <span class="pkg-badge"><span class="ar">باقة 01 · إطلاق الغلاف</span><span class="en">Package 01 · Launch</span></span>
+          <div class="pkg-head">
+            <h3><span class="ar">باقة الغلاف السينمائي</span><span class="en">Cinematic Cover Pack</span></h3>
+            <p class="pkg-sub"><span class="ar">مثالية للمدرس اللي عايز غلاف كتاب يخطف العين مع ريل إطلاق فخم.</span><span class="en">Ideal for launching a standout book cover with a cinematic reveal reel.</span></p>
+          </div>
+          <ul class="pkg-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">تصميم غلاف كتاب أو مذكرة أمامي وخلفي جاهز للطباعة (CMYK)</span><span class="en">Print-ready front &amp; back book cover (CMYK)</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">موك أب 3D احترافي للعرض على السوشيال ميديا</span><span class="en">High-impact 3D mockups for social media</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">ريل عرض سينمائي (9:16) بالصوت والمؤثرات جاهز للنشر</span><span class="en">9:16 cinematic showcase reel with sound design</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">تسليم سريع خلال 3–5 أيام + تعديلات لحد ما ترضى</span><span class="en">3–5 day delivery + revisions until you're happy</span></span></li>
+          </ul>
+          <div class="pkg-foot">
+            <a class="btn" href="https://wa.me/201000365504?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B3%D8%B9%D8%B1%20%D9%88%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%BA%D9%84%D8%A7%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A." target="_blank" rel="noopener"><span class="ar">اسأل عن سعر الباقة</span><span class="en">Request Quote on WhatsApp</span></a>
+            <span class="pkg-note"><span class="ar">رد سريع وتحديد السعر حسب التفاصيل</span><span class="en">Fast reply &amp; tailored quote</span></span>
+          </div>
+        </div>
+
+        <div class="pkg feat">
+          <span class="pkg-badge"><span class="ar">⭐ الأكثر طلباً · الهوية الكاملة</span><span class="en">⭐ Most Popular · Full Brand</span></span>
+          <div class="pkg-head">
+            <h3><span class="ar">باقة المدرس براند</span><span class="en">Teacher as a Brand</span></h3>
+            <p class="pkg-sub"><span class="ar">التحول الكامل من مدرس عادي لـ «براند» يعرفه الطالب من أول نظرة.</span><span class="en">Transform into a recognizable educational brand across every channel.</span></p>
+          </div>
+          <ul class="pkg-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">لوجو احترافي وهوية بصرية موحدة (ألوان + خطوط + طابع خاص)</span><span class="en">Custom logo &amp; unified visual identity system</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">غلاف كتاب/مذكرة + موك أب 3D + ريل عرض سينمائي</span><span class="en">Book cover + 3D mockups + cinematic reel</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">باقة ثامبنيلز يوتيوب احترافية بأسلوب موحد يرفع النقرات</span><span class="en">High-CTR YouTube thumbnail system</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">تصميمات سوشيال ميديا لإطلاق الموسم + برزنتيشن عرض للبراند</span><span class="en">Season launch social kit + brand presentation</span></span></li>
+          </ul>
+          <div class="pkg-foot">
+            <a class="btn primary" href="https://wa.me/201000365504?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%20%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D9%84%D9%85%D9%88%D8%B3%D9%85%202027." target="_blank" rel="noopener"><span class="ar">احجز باقة المدرس براند</span><span class="en">Book Teacher Brand Pack</span></a>
+            <span class="pkg-note"><span class="ar">أقوى قيمة مقابل سعر لموسم 2027</span><span class="en">Best value for Season 2027</span></span>
+          </div>
+        </div>
+
+        <div class="pkg">
+          <span class="pkg-badge"><span class="ar">باقة 03 · شراكة موسم</span><span class="en">Package 03 · Full Season</span></span>
+          <div class="pkg-head">
+            <h3><span class="ar">باقة الموسم الكامل</span><span class="en">Full Season Partner</span></h3>
+            <p class="pkg-sub"><span class="ar">مخصصة للمدرسين والسناتر اللي محتاجين تغطية بصرية متكاملة طوال الترم.</span><span class="en">Built for top teachers and centers needing continuous visual coverage.</span></p>
+          </div>
+          <ul class="pkg-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">كل مميزات باقة المدرس براند + أولوية قصوى في التنفيذ</span><span class="en">Everything in Teacher Brand + priority turnaround</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">سلسلة أغلفة لكل الصفوف والمراجعات النهائية بهوية واحدة</span><span class="en">Unified cover series across all grades &amp; finals</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">إعلانات سوشيال وثامبنيلز يوتيوب وشهادات تكريم أوائل الطلاب</span><span class="en">Ongoing social ads, thumbnails &amp; student certificates</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span><span class="ar">ريلز ترويجية للمراجعات والإعلانات الممولة طوال الترم</span><span class="en">Promotional motion reels for campaigns all term</span></span></li>
+          </ul>
+          <div class="pkg-foot">
+            <a class="btn" href="https://wa.me/201000365504?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%20%D9%84%D9%85%D9%88%D8%B3%D9%85%202027." target="_blank" rel="noopener"><span class="ar">اسأل عن باقة الموسم</span><span class="en">Inquire About Full Season</span></a>
+            <span class="pkg-note"><span class="ar">تعاقد مرن وخصم خاص للموسم الكامل</span><span class="en">Flexible plan &amp; full-season savings</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="order">
       <div class="sec-head">
         <span class="eyebrow"><span class="ar">اطلب تصميمك</span><span class="en">Order your design</span></span>
         <h2 class="tag-h wrap-ok"><span class="ar">املا البيانات وابعتها واتساب</span><span class="en">Fill in the details and send on WhatsApp</span></h2>
       </div>
       <form class="oform" id="orderForm" novalidate="">
-        <div class="full"><span class="fl"><span class="ar">نوع التصميم</span><span class="en">Design type</span><span class="req">*</span></span><div class="otypes" role="radiogroup"><label><input type="radio" name="otype" value="cover"><span class="o"><span class="ar">غلاف</span><span class="en">Cover</span></span></label><label><input type="radio" name="otype" value="social"><span class="o"><span class="ar">سوشيال</span><span class="en">Social media</span></span></label><label><input type="radio" name="otype" value="cert"><span class="o"><span class="ar">شهادة تقدير</span><span class="en">Certificate</span></span></label><label><input type="radio" name="otype" value="logo"><span class="o"><span class="ar">لوجو</span><span class="en">Logo</span></span></label></div></div>
+        <div class="full"><span class="fl"><span class="ar">نوع التصميم أو الباقة</span><span class="en">Design type or package</span><span class="req">*</span></span><div class="otypes" role="radiogroup"><label><input type="radio" name="otype" value="brand"><span class="o"><span class="ar">⭐ باقة المدرس براند</span><span class="en">⭐ Teacher Brand Pack</span></span></label><label><input type="radio" name="otype" value="cover"><span class="o"><span class="ar">غلاف كتاب / مذكرة</span><span class="en">Book cover</span></span></label><label><input type="radio" name="otype" value="reel"><span class="o"><span class="ar">ريل عرض سينمائي</span><span class="en">Cinematic cover reel</span></span></label><label><input type="radio" name="otype" value="thumb"><span class="o"><span class="ar">ثامبنيلز يوتيوب</span><span class="en">YouTube thumbnails</span></span></label><label><input type="radio" name="otype" value="social"><span class="o"><span class="ar">سوشيال ميديا</span><span class="en">Social media</span></span></label><label><input type="radio" name="otype" value="cert"><span class="o"><span class="ar">شهادة تقدير</span><span class="en">Certificate</span></span></label><label><input type="radio" name="otype" value="logo"><span class="o"><span class="ar">لوجو وهوية</span><span class="en">Logo &amp; identity</span></span></label></div></div>
         <div><label class="fl" for="oSubject"><span class="ar">المادة</span><span class="en">Subject</span></label><input id="oSubject" name="oSubject" type="text" autocomplete="off"></div>
-        <div><label class="fl" for="oBook"><span class="ar">اسم الكتاب</span><span class="en">Book name</span></label><input id="oBook" name="oBook" type="text" autocomplete="off"></div>
+        <div><label class="fl" for="oBook"><span class="ar">اسم الكتاب أو القناة</span><span class="en">Book or channel name</span></label><input id="oBook" name="oBook" type="text" autocomplete="off"></div>
         <div><label class="fl" for="oTeacher"><span class="ar">اسم المدرس</span><span class="en">Teacher name</span></label><input id="oTeacher" name="oTeacher" type="text" autocomplete="off"></div>
         <div><label class="fl" for="oPhone"><span class="ar">رقم التليفون</span><span class="en">Phone number</span><span class="req">*</span></label><input id="oPhone" name="oPhone" type="tel" autocomplete="off"></div>
-        <div class="full"><label class="fl" for="oAddr"><span class="ar">العنوان</span><span class="en">Address</span></label><input id="oAddr" name="oAddr" type="text" autocomplete="off"></div>
+        <div><label class="fl" for="oAddr"><span class="ar">المحافظة / العنوان</span><span class="en">City / Address</span></label><input id="oAddr" name="oAddr" type="text" autocomplete="off"></div>
+        <div><label class="fl" for="oNotes"><span class="ar">ملاحظات إضافية (ألوان · موعد التسليم)</span><span class="en">Extra notes (colors, deadline)</span></label><input id="oNotes" name="oNotes" type="text" autocomplete="off"></div>
         <div class="full act"><button class="btn primary" type="submit"><span class="ar">إرسال على واتساب</span><span class="en">Send on WhatsApp</span></button><span class="err" id="oErr" role="alert"></span></div>
       </form>
     </section>
@@ -1474,10 +1606,12 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
     <a class="btn primary rv-wa" id="rvWa" href="https://wa.me/201000365504" target="_blank" rel="noopener"><span class="ar">اطلب عرض سينمائي لغلافك</span><span class="en">Order This Style</span></a>
   </div>
 </div>
+<button class="top-fab" id="topBtn" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"></path></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="pbar" aria-hidden="true"><i id="pbarFill"></i></div>
 <footer>
   <div class="wrap">
-    <span>© 2026 ERAKY ADV</span>
+    <span>© 2026–2027 ERAKY ADV</span>
     <span><span class="ar">تصميم تعليمي · الزقازيق، مصر</span><span class="en">Educational design · Zagazig, Egypt</span></span>
   </div>
 </footer>
@@ -1654,20 +1788,21 @@ var icon='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="
   (function(){
     var f=document.getElementById('orderForm'); if(!f) return;
     var err=document.getElementById('oErr');
-    var names={cover:['غلاف','Cover'],social:['سوشيال','Social media'],cert:['شهادة تقدير','Certificate'],logo:['لوجو','Logo']};
+    var names={brand:['باقة المدرس براند','Teacher Brand Package'],cover:['غلاف كتاب / مذكرة','Book Cover'],reel:['ريل عرض سينمائي للغلاف','Cinematic Cover Reel'],thumb:['ثامبنيلز يوتيوب','YouTube Thumbnails'],social:['سوشيال ميديا','Social Media'],cert:['شهادة تقدير','Certificate'],logo:['لوجو وهوية بصرية','Logo & Brand Identity']};
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var ar=document.documentElement.lang!=='en',L=function(a,b){return ar?a:b};
       var t=f.querySelector('input[name=otype]:checked'),ph=f.oPhone.value.trim().replace(/[٠-٩]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-1632+48)}).replace(/[۰-۹]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-1776+48)});
-      if(!t){err.textContent=L('اختار نوع التصميم','Please choose a design type'); return}
+      if(!t){err.textContent=L('اختار نوع التصميم أو الباقة','Please choose a design type or package'); return}
       if(!/^[0-9+\s-]{8,}$/.test(ph)){err.textContent=L('اكتب رقم تليفون صحيح','Please enter a valid phone number'); return}
       err.textContent='';
-      var lines=[L('طلب تصميم جديد','New design request'),'',L('نوع التصميم: ','Design type: ')+names[t.value][ar?0:1]];
-      [['oSubject','المادة: ','Subject: '],['oBook','اسم الكتاب: ','Book name: '],['oTeacher','اسم المدرس: ','Teacher name: ']].forEach(function(r){
+      var lines=[L('طلب تصميم جديد','New design request'),'',L('النوع: ','Type: ')+names[t.value][ar?0:1]];
+      [['oSubject','المادة: ','Subject: '],['oBook','اسم الكتاب / القناة: ','Book / Channel: '],['oTeacher','اسم المدرس: ','Teacher name: ']].forEach(function(r){
         var v=f[r[0]].value.trim(); if(v) lines.push(L(r[1],r[2])+v);
       });
       lines.push(L('رقم التليفون: ','Phone: ')+ph);
-      var a=f.oAddr.value.trim(); if(a) lines.push(L('العنوان: ','Address: ')+a);
+      var a=f.oAddr.value.trim(); if(a) lines.push(L('المحافظة / العنوان: ','City / Address: ')+a);
+      var nt=f.oNotes?f.oNotes.value.trim():''; if(nt) lines.push(L('ملاحظات: ','Notes: ')+nt);
       var url='https://wa.me/201000365504?text='+encodeURIComponent(lines.join('\n'));
       var w=window.open(url,'_blank','noopener'); if(!w) location.href=url;
     });
@@ -1733,7 +1868,7 @@ var icon='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="
   var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!calm&&'IntersectionObserver' in window){
     var vh=window.innerHeight||800, pend=[];
-    var tags=document.querySelectorAll('.sec-head,.block h3,.svc li,.about>*,.contact>*,.row,.stat,.bcard,.rcard,.reel-cta-bar');
+    var tags=document.querySelectorAll('.sec-head,.block h3,.svc li,.about>*,.contact>*,.row,.stat,.bcard,.rcard,.reel-cta-bar,.pkg');
     tags.forEach(function(el){ if(el.getBoundingClientRect().top>vh*0.9) pend.push(el); });
     document.querySelectorAll('.grid').forEach(function(g){
       [].forEach.call(g.children,function(el,i){
@@ -1946,7 +2081,7 @@ var icon='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="
   /* 3D tilt + gold glint on cards (mouse only) */
   (function(){
     if(calm||!window.matchMedia||!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    var sel='.wcard,.step,button.deck,.pay,.cc,li.rv,.bcard,.rcard';
+    var sel='.wcard,.step,button.deck,.pay,.cc,li.rv,.bcard,.rcard,.pkg';
     function bind(el){
       if(el.__t) return; el.__t=1;
       if(getComputedStyle(el).position==='static') el.style.position='relative';
@@ -2369,6 +2504,61 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
       var dx=e.changedTouches[0].clientX-rx; rx=null;
       if(Math.abs(dx)>55) loadReel(cur+(dx<0?1:-1));
     });
+  })();
+
+  /* share portfolio + back to top + mobile quick-nav active scroll spy */
+  (function(){
+    var toastEl=document.getElementById('toast'), toastT=0;
+    function showToast(ar,en){
+      if(!toastEl) return;
+      toastEl.textContent=(root.lang==='en'?en:ar);
+      toastEl.classList.add('show');
+      clearTimeout(toastT);
+      toastT=setTimeout(function(){toastEl.classList.remove('show')},2200);
+    }
+    var sb=document.getElementById('shareBtn');
+    if(sb){
+      sb.addEventListener('click',function(){
+        var url='https://erakyadv.github.io/';
+        var title='ERAKY ADV — إبراهيم العراقي | تصميم تعليمي احترافي';
+        var text='شوف بورتفوليو إبراهيم العراقي (ERAKY ADV) — أغلفة كتب، المدرس براند، وريلز سينمائية للمدرسين';
+        if(navigator.share){
+          navigator.share({title:title,text:text,url:url}).catch(function(){});
+        } else if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(url).then(function(){showToast('تم نسخ رابط الموقع بنجاح!','Portfolio link copied!')},function(){showToast('الرابط: erakyadv.github.io','Link: erakyadv.github.io')});
+        } else {
+          showToast('الرابط: erakyadv.github.io','Link: erakyadv.github.io');
+        }
+      });
+    }
+    var tb=document.getElementById('topBtn');
+    var mnav=document.getElementById('mnav');
+    var mlinks=mnav?[].slice.call(mnav.querySelectorAll('a[href^="#"]')):[];
+    var mSecs=mlinks.map(function(a){return {a:a,el:document.querySelector(a.getAttribute('href'))}}).filter(function(x){return !!x.el});
+    var raf=0;
+    function onScroll(){
+      raf=0;
+      var y=window.pageYOffset||document.documentElement.scrollTop||0;
+      if(tb) tb.classList.toggle('show',y>520);
+      if(mSecs.length){
+        var best=null, bestTop=-1e9, line=y+200;
+        for(var i=0;i<mSecs.length;i++){
+          var top=mSecs[i].el.getBoundingClientRect().top+y;
+          if(top<=line && top>bestTop){ bestTop=top; best=mSecs[i].a; }
+        }
+        mlinks.forEach(function(a){
+          var on=(a===best);
+          a.classList.toggle('act',on);
+          if(on&&mnav&&window.innerWidth<=760){
+            var r=a.getBoundingClientRect(), nr=mnav.getBoundingClientRect();
+            if(r.left<nr.left+12||r.right>nr.right-12){ try{a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(e){} }
+          }
+        });
+      }
+    }
+    window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});
+    onScroll();
+    if(tb) tb.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
   })();
 
   /* copy buttons */
