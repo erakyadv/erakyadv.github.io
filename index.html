@@ -844,6 +844,89 @@ body.pv-open .wa-fab{opacity:0;pointer-events:none}
   .pv-th{width:52px;height:60px}
 }
 
+/* cinematic cover reels section + full-screen reel player */
+#cinema-covers .sec-head{margin-bottom:28px}
+.cc-lead{margin:10px 0 0;color:var(--muted);max-width:64ch;font-size:1.02rem;line-height:1.85}
+.reel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rcard{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-top-color:rgba(255,198,26,.52);background:#0c0c0f;color:#f3f1ea;text-align:start;cursor:pointer;font:inherit;box-shadow:0 24px 48px -28px rgba(0,0,0,.85);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.rcard:hover{border-color:var(--accent);box-shadow:0 30px 60px -24px color-mix(in srgb,var(--rc,#ffc61a) 50%,rgba(0,0,0,.8)),0 0 0 1px rgba(255,198,26,.35);transform:translateY(-6px)}
+.rcard-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .35s}
+.rcard:hover .rcard-poster{transform:scale(1.055);filter:brightness(1.05)}
+.rcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,9,.68) 0%,rgba(6,6,9,.04) 28%,rgba(6,6,9,.08) 54%,rgba(6,6,9,.94) 100%);pointer-events:none;z-index:1}
+.rcard-top{position:absolute;z-index:2;top:12px;inset-inline:12px;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:none}
+.rcard-dur{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-size:.95rem;letter-spacing:.08em;padding:4px 10px 3px;border-radius:999px;background:rgba(10,10,12,.76);border:1px solid rgba(255,255,255,.18);color:#f3f1ea;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+.rcard-dur i{width:7px;height:7px;border-radius:50%;background:var(--rc,#ffc61a);box-shadow:0 0 10px var(--rc,#ffc61a)}
+.rcard-idx{font-family:var(--display);font-size:1rem;letter-spacing:.08em;line-height:1;padding:5px 10px 3px;border-radius:999px;background:rgba(10,10,12,.76);border:1px solid rgba(255,198,26,.45);color:var(--accent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rcard-play{position:absolute;z-index:2;left:50%;top:46%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,12,.72);border:1.5px solid rgba(255,198,26,.72);color:#ffc61a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 0 0 rgba(255,198,26,.4);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .3s}
+.rcard-play svg{width:26px;height:26px;margin-inline-start:3px}
+.rcard:hover .rcard-play{transform:translate(-50%,-50%) scale(1.1);background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:0 14px 36px rgba(255,198,26,.55),0 0 0 10px rgba(255,198,26,.16)}
+.rcard-cap{position:absolute;z-index:2;inset-inline:0;bottom:0;padding:16px 14px 15px;display:flex;flex-direction:column;gap:4px}
+.rcard-tag{font-size:.74rem;font-weight:600;color:#ffd65c;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.rcard-tag::before{content:"";width:12px;height:2px;background:var(--rc,#ffc61a);border-radius:2px;flex:none}
+.rcard-title{margin:0;font-family:var(--display);font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.25;color:#fff}
+:root[lang="en"] .rcard-title{letter-spacing:.04em;font-size:1.42rem;line-height:1.08}
+.rcard-sub{font-size:.76rem;color:#c9c7be;display:inline-flex;align-items:center;gap:5px;margin-top:2px;opacity:.92}
+.rcard-sub svg{width:13px;height:13px;color:var(--accent);flex:none}
+.reel-cta-bar{margin-top:24px;padding:20px 24px;border-radius:20px;background:linear-gradient(145deg,rgba(22,22,26,.82),rgba(10,10,12,.9));border:1px solid rgba(255,198,26,.34);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
+.reel-cta-bar p{margin:0;font-size:1rem;color:var(--fg);font-weight:600}
+.reel-cta-bar p span.muted{display:block;font-size:.86rem;font-weight:400;color:var(--muted);margin-top:2px}
+@media(max-width:1020px){.reel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:600px){
+  .reel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .rcard{border-radius:16px}
+  .rcard-top{top:8px;inset-inline:8px}
+  .rcard-dur{font-size:.78rem;padding:3px 8px 2px}
+  .rcard-idx{font-size:.82rem;padding:4px 7px 2px}
+  .rcard-play{width:46px;height:46px}
+  .rcard-play svg{width:19px;height:19px}
+  .rcard-cap{padding:10px 10px 11px}
+  .rcard-tag{font-size:.66rem}
+  .rcard-title{font-size:.98rem}
+  .rcard-sub{display:none}
+  .reel-cta-bar{padding:16px;border-radius:16px}
+}
+html[data-theme="light"] .rcard{border-color:rgba(23,20,10,.15)!important;border-top-color:rgba(214,150,0,.78)!important;box-shadow:0 20px 42px -22px rgba(70,50,0,.45)!important}
+html[data-theme="light"] .rcard:hover{border-color:#d49600!important}
+html[data-theme="light"] .reel-cta-bar{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(250,246,234,.86));border-color:rgba(214,150,0,.52);box-shadow:0 16px 36px -24px rgba(70,50,0,.35)}
+
+/* cinema reel player modal */
+.rv-modal{position:fixed;inset:0;z-index:125;display:none;flex-direction:column;background:rgba(6,6,9,.97);color:#f3f1ea;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overscroll-behavior:contain}
+.rv-modal.open{display:flex;animation:pvIn .25s ease-out}
+.rv-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(14px,3vw,28px);background:rgba(15,15,18,.92);border-bottom:1px solid rgba(255,255,255,.1)}
+.rv-info{display:flex;align-items:center;gap:12px;min-width:0}
+.rv-titles{min-width:0}
+.rv-titles strong{display:block;font-family:var(--display);font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.2;color:#f3f1ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-titles small{display:block;font-size:.78rem;color:#a6a59d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-head-btns{display:flex;align-items:center;gap:8px;flex:none}
+.rv-mute{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#f3f1ea;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.rv-mute:hover{border-color:var(--accent);color:var(--accent)}
+.rv-mute svg{width:19px;height:19px}
+.rv-mute .m-off{display:none}
+.rv-mute[aria-pressed="true"] .m-on{display:none}
+.rv-mute[aria-pressed="true"] .m-off{display:block;color:#ffc61a}
+.rv-body{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:16px 72px}
+.rv-frame{position:relative;height:100%;max-height:min(76vh,760px);aspect-ratio:9/16;max-width:100%;border-radius:20px;overflow:hidden;background:#000;border:1px solid rgba(255,198,26,.35);box-shadow:0 30px 80px rgba(0,0,0,.85),0 0 60px -24px rgba(255,198,26,.3)}
+.rv-frame video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.rv-foot{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px clamp(14px,3vw,28px) calc(12px + env(safe-area-inset-bottom,0px));background:rgba(14,14,17,.94);border-top:1px solid rgba(255,255,255,.09)}
+.rv-pills{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rv-pills::-webkit-scrollbar{display:none}
+.rv-pill{flex:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#c7c5bc;font:inherit;font-size:.8rem;padding:6px 13px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.rv-pill:hover{border-color:var(--accent);color:#fff}
+.rv-pill.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.rv-wa{min-height:38px!important;padding:0 18px!important;font-size:.85rem!important}
+body.rv-open .wa-fab{opacity:0;pointer-events:none}
+@media(max-width:720px){
+  .rv-top{padding:10px 12px}
+  .rv-titles small{display:none}
+  .rv-body{padding:10px 10px}
+  .rv-frame{max-height:calc(100dvh - 188px);border-radius:16px}
+  .rv-body .pv-nav{width:38px;height:38px;top:50%;bottom:auto;transform:translateY(-50%)}
+  .rv-body .pv-prev{left:8px}
+  .rv-body .pv-next{right:8px}
+  .rv-foot{flex-direction:column;align-items:stretch;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+  .rv-wa{width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -854,6 +937,7 @@ body.pv-open .wa-fab{opacity:0;pointer-events:none}
     <a class="brand" href="#top" aria-label="ERAKY ADV"><i></i><span>ERAKY ADV</span></a>
     <nav>
       <a class="lnk" href="#teacher-brand"><span class="ar">المدرس براند</span><span class="en">Teacher Brand</span></a>
+      <a class="lnk" href="#cinema-covers"><span class="ar">ريلز الأغلفة</span><span class="en">Cover Reels</span></a>
       <a class="lnk" href="#work"><span class="ar">الأعمال</span><span class="en">Work</span></a>
       <a class="lnk" href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a>
       <a class="lnk" href="#about"><span class="ar">عني</span><span class="en">About</span></a>
@@ -1035,6 +1119,92 @@ body.pv-open .wa-fab{opacity:0;pointer-events:none}
             </div>
           </div>
         </button>
+      </div>
+    </section>
+
+    <section id="cinema-covers">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="ar">ريلز سينمائية · موشن للأغلفة</span><span class="en">Cinematic Reels · Cover Motion</span></span>
+        <h2 class="tag-h"><span class="ar">عرض سينمائي لغلافك</span><span class="en">Cinematic Cover Showcase</span></h2>
+        <p class="cc-lead">
+          <span class="ar">مش بس بنصمم غلاف كتابك.. بنعمله عرض سينمائي كامل يبرز كل تفصيلة، نظام الألوان، والتشطيب الطباعي في ريل احترافي جاهز للنشر يخطف طلابك من أول ثانية.</span>
+          <span class="en">We don't just design your book cover—we craft a full cinematic showcase reel highlighting every detail, color system, and print finish, ready to stop students mid-scroll.</span>
+        </p>
+        <div class="tb-meta-strip">
+          <span class="tb-pill"><i></i><span class="ar">4 ريلز سينمائية للأغلفة</span><span class="en">4 Cinematic Cover Reels</span></span>
+          <span class="tb-pill"><i></i><span class="ar">مقاس 9:16 جاهز للريلز والستوري</span><span class="en">9:16 Ready for Reels &amp; Stories</span></span>
+          <span class="tb-pill"><i></i><span class="ar">إخراج بصري + صوت ومؤثرات</span><span class="en">Art Direction + Sound Design</span></span>
+        </div>
+      </div>
+
+      <div class="reel-grid">
+        <button class="rcard" type="button" data-reel="0" style="--rc:#f4b860">
+          <img class="rcard-poster" src="assets/video/covers/expert-trailer.webp" alt="تريلر غلاف كتاب THE EXPERT — مستر عبدالله العزازي" loading="lazy" decoding="async">
+          <div class="rcard-top">
+            <span class="rcard-idx">01</span>
+            <span class="rcard-dur" dir="ltr"><i></i>0:22</span>
+          </div>
+          <span class="rcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg></span>
+          <div class="rcard-cap">
+            <span class="rcard-tag"><span class="ar">مستر عبدالله العزازي · 2027</span><span class="en">Mr. Abdallah Al Azazy · 2027</span></span>
+            <h3 class="rcard-title"><span class="ar">تريلر إطلاق THE EXPERT</span><span class="en">THE EXPERT · Premiere Trailer</span></h3>
+            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">اضغط للتشغيل بالصوت</span><span class="en">Tap to play with sound</span></span>
+          </div>
+        </button>
+
+        <button class="rcard" type="button" data-reel="1" style="--rc:#4d8dff">
+          <img class="rcard-poster" src="assets/video/covers/newton-cover.webp" alt="عرض سينمائي لغلاف كتاب نيوتن في تدريبات الفيزياء" loading="lazy" decoding="async">
+          <div class="rcard-top">
+            <span class="rcard-idx">02</span>
+            <span class="rcard-dur" dir="ltr"><i></i>0:27</span>
+          </div>
+          <span class="rcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg></span>
+          <div class="rcard-cap">
+            <span class="rcard-tag"><span class="ar">سلسلة الراقي · فيزياء 2ث</span><span class="en">Al-Raqi Series · Physics</span></span>
+            <h3 class="rcard-title"><span class="ar">غلاف كتاب NEWTON</span><span class="en">NEWTON · Book Cover Reel</span></h3>
+            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">اضغط للتشغيل بالصوت</span><span class="en">Tap to play with sound</span></span>
+          </div>
+        </button>
+
+        <button class="rcard" type="button" data-reel="2" style="--rc:#00e676">
+          <img class="rcard-poster" src="assets/video/covers/the-code-cover.webp" alt="عرض سينمائي لغلاف كتاب THE CODE — مستر محمد مدبولي" loading="lazy" decoding="async">
+          <div class="rcard-top">
+            <span class="rcard-idx">03</span>
+            <span class="rcard-dur" dir="ltr"><i></i>0:27</span>
+          </div>
+          <span class="rcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg></span>
+          <div class="rcard-cap">
+            <span class="rcard-tag"><span class="ar">مستر محمد مدبولي · AI</span><span class="en">Mr. Mohamed Madbouly · AI</span></span>
+            <h3 class="rcard-title"><span class="ar">غلاف كتاب THE CODE</span><span class="en">THE CODE · Dual-Mode Cover</span></h3>
+            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">اضغط للتشغيل بالصوت</span><span class="en">Tap to play with sound</span></span>
+          </div>
+        </button>
+
+        <button class="rcard" type="button" data-reel="3" style="--rc:#d48a38">
+          <img class="rcard-poster" src="assets/video/covers/expert-breakdown.webp" alt="تشريح وتفاصيل غلاف كتاب THE EXPERT — العزازي" loading="lazy" decoding="async">
+          <div class="rcard-top">
+            <span class="rcard-idx">04</span>
+            <span class="rcard-dur" dir="ltr"><i></i>0:26</span>
+          </div>
+          <span class="rcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg></span>
+          <div class="rcard-cap">
+            <span class="rcard-tag"><span class="ar">مستر عبدالله العزازي · تفاصيل</span><span class="en">Mr. Abdallah Al Azazy · Specs</span></span>
+            <h3 class="rcard-title"><span class="ar">تشريح غلاف THE EXPERT</span><span class="en">THE EXPERT · Full Breakdown</span></h3>
+            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">اضغط للتشغيل بالصوت</span><span class="en">Tap to play with sound</span></span>
+          </div>
+        </button>
+      </div>
+
+      <div class="reel-cta-bar">
+        <p>
+          <span class="ar">عايز عرض سينمائي زي ده لغلاف كتابك أو مذكرتك؟</span>
+          <span class="en">Want a cinematic showcase reel like this for your book cover?</span>
+          <span class="muted">
+            <span class="ar">بنصمم الغلاف ونقدمه في ريل إعلاني فخم يخلي طلابك يستنّوا الكتاب قبل ما ينزل.</span>
+            <span class="en">We design your cover and reveal it in a launch-ready cinematic reel that builds hype before release.</span>
+          </span>
+        </p>
+        <a class="btn primary" href="https://wa.me/201000365504?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B3%D9%8A%D8%B4%D9%86%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A%20%D9%84%D8%BA%D9%84%D8%A7%D9%81%D9%83%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%B9%D9%85%D9%84%20%D8%B1%D9%8A%D9%84%20%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A%20%D9%84%D8%BA%D9%84%D8%A7%D9%81%20%D9%83%D8%AA%D8%A7%D8%A8%D9%8A." target="_blank" rel="noopener"><span class="ar">اطلب عرض سينمائي لغلافك</span><span class="en">Order Your Cover Reel</span></a>
       </div>
     </section>
 
@@ -1221,6 +1391,35 @@ body.pv-open .wa-fab{opacity:0;pointer-events:none}
       <button class="pv-nav pv-next" id="pvNext" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
     </div>
     <div class="pv-strip-wrap"><div class="pv-strip" id="pvStrip"></div></div>
+  </div>
+</div>
+<div class="rv-modal" id="rview" role="dialog" aria-modal="true" aria-label="Cinematic Cover Reel Player">
+  <div class="rv-top">
+    <div class="rv-info">
+      <span class="pv-badge" id="rvCount" dir="ltr">01 / 04</span>
+      <div class="rv-titles">
+        <strong id="rvTitle"></strong>
+        <small id="rvSub"></small>
+      </div>
+    </div>
+    <div class="rv-head-btns">
+      <button class="rv-mute" id="rvMute" type="button" aria-pressed="false" aria-label="Mute / Unmute">
+        <svg class="m-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+        <svg class="m-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+      </button>
+      <button class="pv-close" id="rvClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+  </div>
+  <div class="rv-body" id="rvBody">
+    <button class="pv-nav pv-prev" id="rvPrev" type="button" aria-label="Previous reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <div class="rv-frame">
+      <video id="rvVid" playsinline controls loop preload="metadata"></video>
+    </div>
+    <button class="pv-nav pv-next" id="rvNext" type="button" aria-label="Next reel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+  </div>
+  <div class="rv-foot">
+    <div class="rv-pills" id="rvPills"></div>
+    <a class="btn primary rv-wa" id="rvWa" href="https://wa.me/201000365504" target="_blank" rel="noopener"><span class="ar">اطلب عرض سينمائي لغلافك</span><span class="en">Order This Style</span></a>
   </div>
 </div>
 <div class="pbar" aria-hidden="true"><i id="pbarFill"></i></div>
@@ -1505,7 +1704,7 @@ var icon='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="
   var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!calm&&'IntersectionObserver' in window){
     var vh=window.innerHeight||800, pend=[];
-    var tags=document.querySelectorAll('.sec-head,.block h3,.svc li,.about>*,.contact>*,.row,.stat,.bcard');
+    var tags=document.querySelectorAll('.sec-head,.block h3,.svc li,.about>*,.contact>*,.row,.stat,.bcard,.rcard,.reel-cta-bar');
     tags.forEach(function(el){ if(el.getBoundingClientRect().top>vh*0.9) pend.push(el); });
     document.querySelectorAll('.grid').forEach(function(g){
       [].forEach.call(g.children,function(el,i){
@@ -1718,7 +1917,7 @@ var icon='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="
   /* 3D tilt + gold glint on cards (mouse only) */
   (function(){
     if(calm||!window.matchMedia||!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    var sel='.wcard,.step,button.deck,.pay,.cc,li.rv,.bcard';
+    var sel='.wcard,.step,button.deck,.pay,.cc,li.rv,.bcard,.rcard';
     function bind(el){
       if(el.__t) return; el.__t=1;
       if(getComputedStyle(el).position==='static') el.style.position='relative';
@@ -1918,7 +2117,7 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
   function sChime(){ mouseClick(); }
   document.addEventListener('pointerover',function(e){
     if(!snd.on||e.pointerType==='touch'||!e.target.closest) return;
-    var el=e.target.closest('.btn,.chip,.brand,.lnk,.fchip,.l,.ph.filled,.stat,.bcard');
+    var el=e.target.closest('.btn,.chip,.brand,.lnk,.fchip,.l,.ph.filled,.stat,.bcard,.rcard');
     if(!el||el===snd.lastEl) return;
     snd.lastEl=el;
     sHover();
@@ -1928,7 +2127,7 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
   });
   document.addEventListener('click',function(e){
     if(!snd.on||!e.target.closest) return;
-    var b=e.target.closest('.btn,.chip,.brand,.lnk,.bcard,.pv-tab,.pv-nav,.pv-close');
+    var b=e.target.closest('.btn,.chip,.brand,.lnk,.bcard,.rcard,.pv-tab,.pv-nav,.pv-close,.rv-pill,.rv-mute');
     if(!b||b===sb) return;
     if(b.classList.contains('chip')) sSwoosh(); else if(b.classList.contains('copy')) sOk(); else sClick();
   });
@@ -2056,6 +2255,89 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
       if(sx===null) return;
       var dx=e.changedTouches[0].clientX-sx; sx=null;
       if(Math.abs(dx)>45) setSlide(idx+(dx<0?1:-1));
+    });
+  })();
+
+  /* cinematic cover reels player */
+  (function(){
+    var modal=document.getElementById('rview'); if(!modal) return;
+    var REELS=[
+      {src:'assets/video/covers/expert-trailer.mp4',poster:'assets/video/covers/expert-trailer.webp',ar:'تريلر إطلاق THE EXPERT',en:'THE EXPERT · Premiere Trailer',subAr:'مستر عبدالله العزازي · موسم 2027',subEn:'Mr. Abdallah Al Azazy · Season 2027'},
+      {src:'assets/video/covers/newton-cover.mp4',poster:'assets/video/covers/newton-cover.webp',ar:'غلاف كتاب NEWTON',en:'NEWTON · Physics Book Cover',subAr:'سلسلة الراقي · الصف الثاني الثانوي',subEn:'Al-Raqi Series · Physics 2027'},
+      {src:'assets/video/covers/the-code-cover.mp4',poster:'assets/video/covers/the-code-cover.webp',ar:'غلاف كتاب THE CODE',en:'THE CODE · AI & Programming',subAr:'مستر محمد مدبولي · Light & Green Mode',subEn:'Mr. Mohamed Madbouly · Dual-Mode Cover'},
+      {src:'assets/video/covers/expert-breakdown.mp4',poster:'assets/video/covers/expert-breakdown.webp',ar:'تشريح غلاف THE EXPERT',en:'THE EXPERT · Full Breakdown',subAr:'مستر عبدالله العزازي · تشطيب طباعي وهوية',subEn:'Mr. Abdallah Al Azazy · Print & Color System'}
+    ];
+    var vid=document.getElementById('rvVid'), countEl=document.getElementById('rvCount');
+    var titleEl=document.getElementById('rvTitle'), subEl=document.getElementById('rvSub');
+    var pillsEl=document.getElementById('rvPills'), waEl=document.getElementById('rvWa');
+    var muteBtn=document.getElementById('rvMute'), bodyEl=document.getElementById('rvBody');
+    var cur=0;
+    function pad(n){return (n<10?'0':'')+n}
+    function buildPills(){
+      pillsEl.innerHTML=REELS.map(function(r,i){
+        return '<button class="rv-pill'+(i===cur?' on':'')+'" type="button" data-ri="'+i+'"><span class="ar">'+r.ar+'</span><span class="en">'+r.en+'</span></button>';
+      }).join('');
+      pillsEl.querySelectorAll('.rv-pill').forEach(function(b){
+        b.addEventListener('click',function(){ loadReel(parseInt(b.getAttribute('data-ri'),10)||0) });
+      });
+    }
+    function loadReel(i){
+      cur=(i+REELS.length)%REELS.length;
+      var r=REELS[cur];
+      countEl.textContent=pad(cur+1)+' / '+pad(REELS.length);
+      titleEl.innerHTML='<span class="ar">'+r.ar+'</span><span class="en">'+r.en+'</span>';
+      subEl.innerHTML='<span class="ar">'+r.subAr+'</span><span class="en">'+r.subEn+'</span>';
+      var msg=encodeURIComponent('السلام عليكم يا إبراهيم، شفت ريل "'+r.ar+'" في سيشن عرض سينمائي لغلافك وعايز نعمل عرض سينمائي زي ده لغلاف كتابي.');
+      waEl.href='https://wa.me/201000365504?text='+msg;
+      vid.pause();
+      vid.poster=r.poster;
+      vid.src=r.src;
+      vid.load();
+      var pr=vid.play();
+      if(pr&&pr.catch) pr.catch(function(){});
+      buildPills();
+    }
+    function openReel(i){
+      modal.classList.add('open');
+      document.body.classList.add('rv-open');
+      document.documentElement.style.overflow='hidden';
+      loadReel(i);
+    }
+    function closeReel(){
+      vid.pause();
+      vid.removeAttribute('src');
+      vid.load();
+      modal.classList.remove('open');
+      document.body.classList.remove('rv-open');
+      document.documentElement.style.overflow='';
+    }
+    document.querySelectorAll('.rcard[data-reel]').forEach(function(card){
+      card.addEventListener('click',function(){ openReel(parseInt(card.getAttribute('data-reel'),10)||0) });
+    });
+    document.getElementById('rvClose').addEventListener('click',closeReel);
+    document.getElementById('rvPrev').addEventListener('click',function(){ loadReel(cur-1) });
+    document.getElementById('rvNext').addEventListener('click',function(){ loadReel(cur+1) });
+    muteBtn.addEventListener('click',function(){
+      vid.muted=!vid.muted;
+      muteBtn.setAttribute('aria-pressed',vid.muted?'true':'false');
+    });
+    vid.addEventListener('volumechange',function(){
+      muteBtn.setAttribute('aria-pressed',(vid.muted||vid.volume===0)?'true':'false');
+    });
+    bodyEl.addEventListener('click',function(e){ if(e.target===bodyEl) closeReel() });
+    document.addEventListener('keydown',function(e){
+      if(!modal.classList.contains('open')) return;
+      if(e.key==='Escape'){ closeReel(); return; }
+      if(e.key==='ArrowRight') loadReel(cur+(root.dir==='rtl'?-1:1));
+      else if(e.key==='ArrowLeft') loadReel(cur+(root.dir==='rtl'?1:-1));
+      else if(e.key===' '){ e.preventDefault(); if(vid.paused) vid.play(); else vid.pause(); }
+    });
+    var rx=null;
+    bodyEl.addEventListener('touchstart',function(e){ rx=e.touches[0].clientX }, {passive:true});
+    bodyEl.addEventListener('touchend',function(e){
+      if(rx===null) return;
+      var dx=e.changedTouches[0].clientX-rx; rx=null;
+      if(Math.abs(dx)>55) loadReel(cur+(dx<0?1:-1));
     });
   })();
 
