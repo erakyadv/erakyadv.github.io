@@ -847,42 +847,36 @@ body.pv-open .wa-fab{opacity:0;pointer-events:none}
 /* cinematic cover reels section + full-screen reel player */
 #cinema-covers .sec-head{margin-bottom:28px}
 .cc-lead{margin:10px 0 0;color:var(--muted);max-width:64ch;font-size:1.02rem;line-height:1.85}
-.reel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.rcard{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-top-color:rgba(255,198,26,.52);background:#0c0c0f;color:#f3f1ea;text-align:start;cursor:pointer;font:inherit;box-shadow:0 24px 48px -28px rgba(0,0,0,.85);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.reel-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.rcard{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-top-color:rgba(255,198,26,.52);background:#0c0c0f;color:#f3f1ea;text-align:start;cursor:pointer;font:inherit;box-shadow:0 24px 48px -28px rgba(0,0,0,.85);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
 .rcard:hover{border-color:var(--accent);box-shadow:0 30px 60px -24px color-mix(in srgb,var(--rc,#ffc61a) 50%,rgba(0,0,0,.8)),0 0 0 1px rgba(255,198,26,.35);transform:translateY(-6px)}
 .rcard-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .35s}
 .rcard:hover .rcard-poster{transform:scale(1.055);filter:brightness(1.05)}
 .rcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,9,.68) 0%,rgba(6,6,9,.04) 28%,rgba(6,6,9,.08) 54%,rgba(6,6,9,.94) 100%);pointer-events:none;z-index:1}
-.rcard-top{position:absolute;z-index:2;top:12px;inset-inline:12px;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:none}
-.rcard-dur{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-size:.95rem;letter-spacing:.08em;padding:4px 10px 3px;border-radius:999px;background:rgba(10,10,12,.76);border:1px solid rgba(255,255,255,.18);color:#f3f1ea;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
-.rcard-dur i{width:7px;height:7px;border-radius:50%;background:var(--rc,#ffc61a);box-shadow:0 0 10px var(--rc,#ffc61a)}
-.rcard-idx{font-family:var(--display);font-size:1rem;letter-spacing:.08em;line-height:1;padding:5px 10px 3px;border-radius:999px;background:rgba(10,10,12,.76);border:1px solid rgba(255,198,26,.45);color:var(--accent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.rcard-play{position:absolute;z-index:2;left:50%;top:46%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,12,.72);border:1.5px solid rgba(255,198,26,.72);color:#ffc61a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 0 0 rgba(255,198,26,.4);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .3s}
-.rcard-play svg{width:26px;height:26px;margin-inline-start:3px}
+.rcard-top{position:absolute;z-index:2;top:10px;inset-inline:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:none}
+.rcard-dur{display:inline-flex;align-items:center;gap:5px;font-family:var(--display);font-size:.88rem;letter-spacing:.08em;padding:4px 9px 3px;border-radius:999px;background:rgba(10,10,12,.76);border:1px solid rgba(255,255,255,.18);color:#f3f1ea;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+.rcard-dur i{width:6px;height:6px;border-radius:50%;background:var(--rc,#ffc61a);box-shadow:0 0 10px var(--rc,#ffc61a)}
+.rcard-idx{font-family:var(--display);font-size:.92rem;letter-spacing:.08em;line-height:1;padding:5px 9px 3px;border-radius:999px;background:rgba(10,10,12,.76);border:1px solid rgba(255,198,26,.45);color:var(--accent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rcard-play{position:absolute;z-index:2;left:50%;top:46%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,12,.74);border:1.5px solid rgba(255,198,26,.72);color:#ffc61a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 0 0 rgba(255,198,26,.4);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .3s}
+.rcard-play svg{width:22px;height:22px;margin-inline-start:3px}
 .rcard:hover .rcard-play{transform:translate(-50%,-50%) scale(1.1);background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:0 14px 36px rgba(255,198,26,.55),0 0 0 10px rgba(255,198,26,.16)}
-.rcard-cap{position:absolute;z-index:2;inset-inline:0;bottom:0;padding:16px 14px 15px;display:flex;flex-direction:column;gap:4px}
-.rcard-tag{font-size:.74rem;font-weight:600;color:#ffd65c;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
-.rcard-tag::before{content:"";width:12px;height:2px;background:var(--rc,#ffc61a);border-radius:2px;flex:none}
-.rcard-title{margin:0;font-family:var(--display);font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.25;color:#fff}
-:root[lang="en"] .rcard-title{letter-spacing:.04em;font-size:1.42rem;line-height:1.08}
-.rcard-sub{font-size:.76rem;color:#c9c7be;display:inline-flex;align-items:center;gap:5px;margin-top:2px;opacity:.92}
-.rcard-sub svg{width:13px;height:13px;color:var(--accent);flex:none}
+.rcard-cap{position:absolute;z-index:2;inset-inline:0;bottom:0;padding:14px 12px 13px;display:flex;flex-direction:column;gap:4px}
+.rcard-tag{font-size:.69rem;font-weight:600;color:#ffd65c;letter-spacing:.02em;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcard-tag::before{content:"";width:10px;height:2px;background:var(--rc,#ffc61a);border-radius:2px;flex:none}
+.rcard-title{margin:0;font-family:var(--display);font-size:clamp(.98rem,1.28vw,1.16rem);line-height:1.25;color:#fff}
+:root[lang="en"] .rcard-title{letter-spacing:.04em;font-size:1.24rem;line-height:1.08}
+.rcard-sub{font-size:.71rem;color:#c9c7be;display:inline-flex;align-items:center;gap:4px;margin-top:2px;opacity:.92}
+.rcard-sub svg{width:12px;height:12px;color:var(--accent);flex:none}
+.reel-swipe-hint{display:none;align-items:center;gap:6px;margin:0 0 12px;font-size:.8rem;color:var(--accent-text);font-weight:600}
 .reel-cta-bar{margin-top:24px;padding:20px 24px;border-radius:20px;background:linear-gradient(145deg,rgba(22,22,26,.82),rgba(10,10,12,.9));border:1px solid rgba(255,198,26,.34);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
 .reel-cta-bar p{margin:0;font-size:1rem;color:var(--fg);font-weight:600}
 .reel-cta-bar p span.muted{display:block;font-size:.86rem;font-weight:400;color:var(--muted);margin-top:2px}
-@media(max-width:1020px){.reel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
-@media(max-width:600px){
-  .reel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .rcard{border-radius:16px}
-  .rcard-top{top:8px;inset-inline:8px}
-  .rcard-dur{font-size:.78rem;padding:3px 8px 2px}
-  .rcard-idx{font-size:.82rem;padding:4px 7px 2px}
-  .rcard-play{width:46px;height:46px}
-  .rcard-play svg{width:19px;height:19px}
-  .rcard-cap{padding:10px 10px 11px}
-  .rcard-tag{font-size:.66rem}
-  .rcard-title{font-size:.98rem}
-  .rcard-sub{display:none}
+@media(max-width:980px){
+  .reel-swipe-hint{display:inline-flex}
+  .reel-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 2px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .rcard{flex:0 0 clamp(210px,62vw,255px);scroll-snap-align:start;border-radius:18px}
+  .rcard-play{width:52px;height:52px}
+  .rcard-title{font-size:1.08rem}
   .reel-cta-bar{padding:16px;border-radius:16px}
 }
 html[data-theme="light"] .rcard{border-color:rgba(23,20,10,.15)!important;border-top-color:rgba(214,150,0,.78)!important;box-shadow:0 20px 42px -22px rgba(70,50,0,.45)!important}
@@ -1131,12 +1125,13 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
           <span class="en">We don't just design your book cover—we craft a full cinematic showcase reel highlighting every detail, color system, and print finish, ready to stop students mid-scroll.</span>
         </p>
         <div class="tb-meta-strip">
-          <span class="tb-pill"><i></i><span class="ar">4 ريلز سينمائية للأغلفة</span><span class="en">4 Cinematic Cover Reels</span></span>
+          <span class="tb-pill"><i></i><span class="ar">5 ريلز سينمائية كاملة</span><span class="en">5 Full Cinematic Reels</span></span>
           <span class="tb-pill"><i></i><span class="ar">مقاس 9:16 جاهز للريلز والستوري</span><span class="en">9:16 Ready for Reels &amp; Stories</span></span>
           <span class="tb-pill"><i></i><span class="ar">إخراج بصري + صوت ومؤثرات</span><span class="en">Art Direction + Sound Design</span></span>
         </div>
       </div>
 
+      <div class="reel-swipe-hint"><span class="ar">← اسحب لاستعراض الـ 5 ريلز</span><span class="en">Swipe to browse all 5 reels →</span></div>
       <div class="reel-grid">
         <button class="rcard" type="button" data-reel="0" style="--rc:#f4b860">
           <img class="rcard-poster" src="assets/video/covers/expert-trailer.webp" alt="تريلر غلاف كتاب THE EXPERT — مستر عبدالله العزازي" loading="lazy" decoding="async">
@@ -1147,8 +1142,8 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
           <span class="rcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg></span>
           <div class="rcard-cap">
             <span class="rcard-tag"><span class="ar">مستر عبدالله العزازي · 2027</span><span class="en">Mr. Abdallah Al Azazy · 2027</span></span>
-            <h3 class="rcard-title"><span class="ar">تريلر إطلاق THE EXPERT</span><span class="en">THE EXPERT · Premiere Trailer</span></h3>
-            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">اضغط للتشغيل بالصوت</span><span class="en">Tap to play with sound</span></span>
+            <h3 class="rcard-title"><span class="ar">تريلر إطلاق THE EXPERT</span><span class="en">THE EXPERT · Trailer</span></h3>
+            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">تشغيل بالصوت</span><span class="en">Play with sound</span></span>
           </div>
         </button>
 
@@ -1161,8 +1156,8 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
           <span class="rcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg></span>
           <div class="rcard-cap">
             <span class="rcard-tag"><span class="ar">سلسلة الراقي · فيزياء 2ث</span><span class="en">Al-Raqi Series · Physics</span></span>
-            <h3 class="rcard-title"><span class="ar">غلاف كتاب NEWTON</span><span class="en">NEWTON · Book Cover Reel</span></h3>
-            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">اضغط للتشغيل بالصوت</span><span class="en">Tap to play with sound</span></span>
+            <h3 class="rcard-title"><span class="ar">غلاف كتاب NEWTON</span><span class="en">NEWTON · Book Cover</span></h3>
+            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">تشغيل بالصوت</span><span class="en">Play with sound</span></span>
           </div>
         </button>
 
@@ -1175,22 +1170,36 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
           <span class="rcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg></span>
           <div class="rcard-cap">
             <span class="rcard-tag"><span class="ar">مستر محمد مدبولي · AI</span><span class="en">Mr. Mohamed Madbouly · AI</span></span>
-            <h3 class="rcard-title"><span class="ar">غلاف كتاب THE CODE</span><span class="en">THE CODE · Dual-Mode Cover</span></h3>
-            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">اضغط للتشغيل بالصوت</span><span class="en">Tap to play with sound</span></span>
+            <h3 class="rcard-title"><span class="ar">غلاف كتاب THE CODE</span><span class="en">THE CODE · Dual Cover</span></h3>
+            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">تشغيل بالصوت</span><span class="en">Play with sound</span></span>
           </div>
         </button>
 
-        <button class="rcard" type="button" data-reel="3" style="--rc:#d48a38">
-          <img class="rcard-poster" src="assets/video/covers/expert-breakdown.webp" alt="تشريح وتفاصيل غلاف كتاب THE EXPERT — العزازي" loading="lazy" decoding="async">
+        <button class="rcard" type="button" data-reel="3" style="--rc:#84ff1f">
+          <img class="rcard-poster" src="assets/video/covers/under-control-reel.webp" alt="ريل الانجلش تحت السيطرة — مستر محمود مسعود" loading="lazy" decoding="async">
           <div class="rcard-top">
             <span class="rcard-idx">04</span>
-            <span class="rcard-dur" dir="ltr"><i></i>0:26</span>
+            <span class="rcard-dur" dir="ltr"><i></i>0:27</span>
           </div>
           <span class="rcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg></span>
           <div class="rcard-cap">
-            <span class="rcard-tag"><span class="ar">مستر عبدالله العزازي · تفاصيل</span><span class="en">Mr. Abdallah Al Azazy · Specs</span></span>
-            <h3 class="rcard-title"><span class="ar">تشريح غلاف THE EXPERT</span><span class="en">THE EXPERT · Full Breakdown</span></h3>
-            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">اضغط للتشغيل بالصوت</span><span class="en">Tap to play with sound</span></span>
+            <span class="rcard-tag"><span class="ar">مستر محمود مسعود · 2027</span><span class="en">Mr. Mahmoud Masoud · 2027</span></span>
+            <h3 class="rcard-title"><span class="ar">الانجلش تحت السيطرة</span><span class="en">UNDER CONTROL · Reel</span></h3>
+            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">تشغيل بالصوت</span><span class="en">Play with sound</span></span>
+          </div>
+        </button>
+
+        <button class="rcard" type="button" data-reel="4" style="--rc:#98e64e">
+          <img class="rcard-poster" src="assets/video/covers/prof-english-reel.webp" alt="ريل بروف انجلش — مستر سيد مصطفى" loading="lazy" decoding="async">
+          <div class="rcard-top">
+            <span class="rcard-idx">05</span>
+            <span class="rcard-dur" dir="ltr"><i></i>0:27</span>
+          </div>
+          <span class="rcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"></path></svg></span>
+          <div class="rcard-cap">
+            <span class="rcard-tag"><span class="ar">مستر سيد مصطفى · 2027</span><span class="en">Mr. Sayed Mostafa · 2027</span></span>
+            <h3 class="rcard-title"><span class="ar">بروف انجلش</span><span class="en">PROF ENGLISH · Reel</span></h3>
+            <span class="rcard-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span class="ar">تشغيل بالصوت</span><span class="en">Play with sound</span></span>
           </div>
         </button>
       </div>
@@ -1396,7 +1405,7 @@ body.rv-open .wa-fab{opacity:0;pointer-events:none}
 <div class="rv-modal" id="rview" role="dialog" aria-modal="true" aria-label="Cinematic Cover Reel Player">
   <div class="rv-top">
     <div class="rv-info">
-      <span class="pv-badge" id="rvCount" dir="ltr">01 / 04</span>
+      <span class="pv-badge" id="rvCount" dir="ltr">01 / 05</span>
       <div class="rv-titles">
         <strong id="rvTitle"></strong>
         <small id="rvSub"></small>
@@ -2265,7 +2274,8 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
       {src:'assets/video/covers/expert-trailer.mp4',poster:'assets/video/covers/expert-trailer.webp',ar:'تريلر إطلاق THE EXPERT',en:'THE EXPERT · Premiere Trailer',subAr:'مستر عبدالله العزازي · موسم 2027',subEn:'Mr. Abdallah Al Azazy · Season 2027'},
       {src:'assets/video/covers/newton-cover.mp4',poster:'assets/video/covers/newton-cover.webp',ar:'غلاف كتاب NEWTON',en:'NEWTON · Physics Book Cover',subAr:'سلسلة الراقي · الصف الثاني الثانوي',subEn:'Al-Raqi Series · Physics 2027'},
       {src:'assets/video/covers/the-code-cover.mp4',poster:'assets/video/covers/the-code-cover.webp',ar:'غلاف كتاب THE CODE',en:'THE CODE · AI & Programming',subAr:'مستر محمد مدبولي · Light & Green Mode',subEn:'Mr. Mohamed Madbouly · Dual-Mode Cover'},
-      {src:'assets/video/covers/expert-breakdown.mp4',poster:'assets/video/covers/expert-breakdown.webp',ar:'تشريح غلاف THE EXPERT',en:'THE EXPERT · Full Breakdown',subAr:'مستر عبدالله العزازي · تشطيب طباعي وهوية',subEn:'Mr. Abdallah Al Azazy · Print & Color System'}
+      {src:'assets/video/covers/under-control-reel.mp4',poster:'assets/video/covers/under-control-reel.webp',ar:'الانجلش تحت السيطرة',en:'UNDER CONTROL · Album Reel',subAr:'مستر محمود مسعود · موسم 2027',subEn:'Mr. Mahmoud Masoud · Season 2027'},
+      {src:'assets/video/covers/prof-english-reel.mp4',poster:'assets/video/covers/prof-english-reel.webp',ar:'بروف انجلش',en:'PROF ENGLISH · YouTube Reel',subAr:'مستر سيد مصطفى · موسم 2027',subEn:'Mr. Sayed Mostafa · Season 2027'}
     ];
     var vid=document.getElementById('rvVid'), countEl=document.getElementById('rvCount');
     var titleEl=document.getElementById('rvTitle'), subEl=document.getElementById('rvSub');
