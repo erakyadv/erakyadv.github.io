@@ -1054,6 +1054,11 @@ html[data-theme="light"] .pwa-bar-x{border-color:rgba(23,20,10,.16);color:#4f4c4
 .pwa-step{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);font-size:.86rem;line-height:1.55;color:#ece9df}
 .pwa-step b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,198,26,.18);border:1px solid rgba(255,198,26,.55);color:#ffc61a;font-family:var(--display);font-size:.95rem}
 .pwa-step svg{width:18px;height:18px;color:#ffc61a;flex:none;vertical-align:middle}
+.pwa-apk-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:0 20px;margin-bottom:14px;border-radius:999px;background:linear-gradient(135deg,#ffe07a,var(--accent) 52%,#f0a800);color:#17140a;font-weight:700;font-size:.94rem;text-decoration:none;box-shadow:0 12px 26px -8px rgba(255,198,26,.72);transition:transform .2s,box-shadow .2s}
+.pwa-apk-btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px -8px rgba(255,198,26,.9)}
+.pwa-apk-btn svg{width:20px;height:20px;flex:none}
+.pwa-apk-btn small{font-family:var(--display);font-size:.9rem;letter-spacing:.05em;padding:2px 8px 1px;border-radius:999px;background:rgba(23,20,10,.15)}
+.foot-app-btns{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 .pwa-card .btn.primary{width:100%;min-height:44px}
 @media(display-mode:standalone){
   body{overscroll-behavior-y:none}
@@ -1665,10 +1670,11 @@ body.is-standalone .pwa-bar,body.is-standalone [data-install-trigger]{display:no
   <div class="pwa-card">
     <button class="pv-close" id="pwaModalClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     <img class="pwa-app-ic" src="assets/icons/icon-192.png" alt="ERAKY ADV" width="76" height="76">
-    <h3><span class="ar">تثبيت تطبيق ERAKY ADV</span><span class="en">Install ERAKY ADV App</span></h3>
-    <p><span class="ar">أضف التطبيق لشاشتك الرئيسية مجاناً ليفتح بشاشة كاملة من غير شريط المتصفح ويتحدّث تلقائياً بأحدث الأعمال.</span><span class="en">Add the app to your home screen for free to open fullscreen without browser bars and stay updated automatically.</span></p>
+    <h3><span class="ar">تطبيق ERAKY ADV للموبايل</span><span class="en">ERAKY ADV Mobile App</span></h3>
+    <p><span class="ar">ثبّت التطبيق على موبايلك مجاناً ليفتح بشاشة كاملة من غير شريط المتصفح ويتحدّث تلقائياً بأحدث الأعمال.</span><span class="en">Install the app on your phone for free to open fullscreen without browser bars and stay updated automatically.</span></p>
+    <a class="pwa-apk-btn" id="pwaApkBtn" href="ERAKY-ADV.apk" download="ERAKY-ADV.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span><span class="ar">تحميل تطبيق الأندرويد مباشرة</span><span class="en">Download Android APK</span></span><small dir="ltr">APK</small></a>
     <div class="pwa-steps" id="pwaSteps"></div>
-    <button class="btn primary" id="pwaModalOk" type="button"><span class="ar">فهمت، تمام!</span><span class="en">Got it!</span></button>
+    <button class="btn" id="pwaModalOk" type="button" style="width:100%;min-height:42px"><span class="ar">إغلاق</span><span class="en">Close</span></button>
   </div>
 </div>
 <button class="top-fab" id="topBtn" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"></path></svg></button>
@@ -1677,7 +1683,10 @@ body.is-standalone .pwa-bar,body.is-standalone [data-install-trigger]{display:no
 <footer>
   <div class="wrap">
     <span>© 2026–2027 ERAKY ADV</span>
-    <button class="foot-install" type="button" data-install-trigger><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg><span class="ar">تثبيت التطبيق على الموبايل</span><span class="en">Install Mobile App</span></button>
+    <span class="foot-app-btns">
+      <a class="foot-install" href="ERAKY-ADV.apk" download="ERAKY-ADV.apk" data-install-trigger style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span class="ar">تحميل تطبيق الأندرويد (APK)</span><span class="en">Download Android APK</span></a>
+      <button class="foot-install" type="button" data-install-trigger><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg><span class="ar">تثبيت للآيفون</span><span class="en">Install for iPhone</span></button>
+    </span>
     <span><span class="ar">تصميم تعليمي · الزقازيق، مصر</span><span class="en">Educational design · Zagazig, Egypt</span></span>
   </div>
 </footer>
@@ -2654,12 +2663,14 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
     var shareIc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>';
     function openGuide(){
       if(!modal||!stepsEl) return;
+      var apkBtn=document.getElementById('pwaApkBtn');
+      if(apkBtn) apkBtn.style.display=isIOS?'none':'flex';
       if(isIOS){
         stepsEl.innerHTML='<div class="pwa-step"><b>1</b><span><span class="ar">اضغط على أيقونة <strong>المشاركة</strong> '+shareIc+' في أسفل متصفح Safari.</span><span class="en">Tap the <strong>Share</strong> icon '+shareIc+' at the bottom of Safari.</span></span></div>'+
           '<div class="pwa-step"><b>2</b><span><span class="ar">اختار <strong>«إضافة إلى الشاشة الرئيسية»</strong> ثم اضغط <strong>إضافة (Add)</strong>.</span><span class="en">Choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</span></span></div>';
       } else {
-        stepsEl.innerHTML='<div class="pwa-step"><b>1</b><span><span class="ar">في <strong>أندرويد (Chrome)</strong>: اضغط على قائمة <strong>⋮</strong> فوق واختار <strong>«تثبيت التطبيق»</strong>.</span><span class="en">On <strong>Android (Chrome)</strong>: tap menu <strong>⋮</strong> and choose <strong>Install app</strong>.</span></span></div>'+
-          '<div class="pwa-step"><b>2</b><span><span class="ar">في <strong>الآيفون (Safari)</strong>: اضغط أيقونة المشاركة '+shareIc+' ثم <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</span><span class="en">On <strong>iPhone (Safari)</strong>: tap Share '+shareIc+' then <strong>Add to Home Screen</strong>.</span></span></div>';
+        stepsEl.innerHTML='<div class="pwa-step"><b>1</b><span><span class="ar">للأندرويد: اضغط <strong>«تحميل تطبيق الأندرويد»</strong> فوق ثم افتح الملف واضغط <strong>تثبيت</strong>.</span><span class="en">Android: tap <strong>Download Android APK</strong> above, open it and tap <strong>Install</strong>.</span></span></div>'+
+          '<div class="pwa-step"><b>2</b><span><span class="ar">أو للآيفون (Safari): اضغط أيقونة المشاركة '+shareIc+' ثم <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</span><span class="en">Or iPhone (Safari): tap Share '+shareIc+' then <strong>Add to Home Screen</strong>.</span></span></div>';
       }
       modal.classList.add('open');
       document.documentElement.style.overflow='hidden';
@@ -2695,7 +2706,7 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
     if(isIOS && !isStandalone && !isDismissed()){
       setTimeout(showBar,3800);
     }
-    document.querySelectorAll('[data-install-trigger]').forEach(function(b){ b.addEventListener('click',triggerInstall) });
+    document.querySelectorAll('button[data-install-trigger]').forEach(function(b){ b.addEventListener('click',triggerInstall) });
     var goBtn=document.getElementById('pwaBarGo'), xBtn=document.getElementById('pwaBarClose');
     if(goBtn) goBtn.addEventListener('click',triggerInstall);
     if(xBtn) xBtn.addEventListener('click',function(){ hideBar(true) });
