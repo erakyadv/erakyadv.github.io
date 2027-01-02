@@ -783,8 +783,8 @@ html[lang=en] .wall-cap{direction:ltr}
 .tb-meta-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .tb-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--fg);background:rgba(255,198,26,.09);border:1px solid rgba(255,198,26,.3)}
 .tb-pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(255,198,26,.7)}
-.tb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.bcard{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.085);border-top-color:rgba(255,198,26,.48);background:linear-gradient(155deg,rgba(22,22,26,.88),rgba(10,10,12,.94));color:var(--fg);text-align:start;cursor:pointer;padding:0;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.tb-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.bcard{position:relative;flex:0 1 calc((100% - 44px)/3);min-width:0;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.085);border-top-color:rgba(255,198,26,.48);background:linear-gradient(155deg,rgba(22,22,26,.88),rgba(10,10,12,.94));color:var(--fg);text-align:start;cursor:pointer;padding:0;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
 .bcard:hover{border-color:var(--accent);box-shadow:0 28px 54px -26px rgba(255,198,26,.48),0 0 0 1px rgba(255,198,26,.28);transform:translateY(-5px)}
 .bcard-media{position:relative;aspect-ratio:10/11;overflow:hidden;background:#0e0e11;width:100%}
 .bcard-media img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -811,8 +811,8 @@ html[lang=en] .wall-cap{direction:ltr}
 .bcard-open svg{width:17px;height:17px;transition:transform .3s}
 .bcard:hover .bcard-open svg{transform:translateX(-3px)}
 :root[lang="en"] .bcard:hover .bcard-open svg{transform:translateX(3px)}
-@media(max-width:980px){.tb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.tb-grid{grid-template-columns:1fr;gap:18px}.bcard{border-radius:20px}.bcard-media{aspect-ratio:10/10.5}}
+@media(max-width:980px){.bcard{flex:0 1 calc((100% - 22px)/2)}}
+@media(max-width:680px){.tb-grid{gap:18px}.bcard{flex:1 1 100%;border-radius:20px}.bcard-media{aspect-ratio:10/10.5}}
 
 /* light mode overrides for teacher brand */
 html[data-theme="light"] .tb-pill{background:rgba(255,198,26,.18);border-color:rgba(138,90,0,.32);color:#17140a}
@@ -1185,18 +1185,72 @@ body.is-standalone .pwa-bar,body.is-standalone [data-install-trigger]{display:no
           <span class="en">Not just isolated designs—here we turn a teacher into a complete brand with a distinct identity, signature palette, and visual language students recognize in a second. Click any project to explore the full presentation.</span>
         </p>
         <div class="tb-meta-strip">
-          <span class="tb-pill"><i></i><span class="ar">3 برزنتيشنز كاملة</span><span class="en">3 Full Presentations</span></span>
-          <span class="tb-pill"><i></i><span class="ar">27 شريحة احترافية</span><span class="en">27 Curated Slides</span></span>
+          <span class="tb-pill"><i></i><span class="ar">5 برزنتيشنز كاملة</span><span class="en">5 Full Presentations</span></span>
+          <span class="tb-pill"><i></i><span class="ar">51 شريحة احترافية</span><span class="en">51 Curated Slides</span></span>
           <span class="tb-pill"><i></i><span class="ar">عرض Behance تفاعلي</span><span class="en">Interactive Behance Viewer</span></span>
         </div>
       </div>
 
       <div class="tb-grid">
+        <button class="bcard" type="button" data-brand="now-showing" style="--proj-c:#ffb703">
+          <div class="bcard-media">
+            <img src="assets/img/brands/now-showing/cover.webp" alt="NOW SHOWING — كل مدرس بطل فيلمه" loading="lazy" decoding="async">
+            <div class="bcard-top">
+              <span class="bcard-num">01</span>
+              <span class="bcard-cnt"><i></i><span class="ar">12 شريحة</span><span class="en">12 Slides</span></span>
+            </div>
+            <span class="bcard-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg><span class="ar">برزنتيشن كامل</span><span class="en">Full Case Study</span></span>
+          </div>
+          <div class="bcard-body">
+            <span class="bcard-teacher"><span class="ar">بوسترات سوشيال ميديا · موسم 2027</span><span class="en">Social Media Posters · Vol. 2027</span></span>
+            <h3 class="bcard-title"><span class="ar">ناو شوينج — بطل فيلمه</span><span class="en">NOW SHOWING</span></h3>
+            <p class="bcard-desc">
+              <span class="ar">كل مدرس.. بطل فيلمه. سلسلة بوسترات سوشيال ميديا بأسلوب أفيشات السينما العالمية تحول كل مدرس لنجم شباك وتخطف أنظار الطلاب من أول ثانية.</span>
+              <span class="en">Every teacher is the hero of their own movie. A blockbuster movie-poster social series turning top educators into unforgettable headliners.</span>
+            </p>
+            <div class="bcard-tags">
+              <span><span class="ar">بوسترات سينمائية</span><span class="en">Cinema Posters</span></span>
+              <span><span class="ar">سوشيال ميديا</span><span class="en">Social Media</span></span>
+              <span><span class="ar">موسم 2027</span><span class="en">Vol. 2027</span></span>
+            </div>
+            <div class="bcard-foot">
+              <span class="bcard-open"><span class="ar">استعراض البرزنتيشن كامل</span><span class="en">View Full Presentation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+            </div>
+          </div>
+        </button>
+
+        <button class="bcard" type="button" data-brand="the-code" style="--proj-c:#00e676">
+          <div class="bcard-media">
+            <img src="assets/img/brands/the-code/cover.webp" alt="THE CODE — مهندس محمد مدبولي" loading="lazy" decoding="async">
+            <div class="bcard-top">
+              <span class="bcard-num">02</span>
+              <span class="bcard-cnt"><i></i><span class="ar">12 شريحة</span><span class="en">12 Slides</span></span>
+            </div>
+            <span class="bcard-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg><span class="ar">برزنتيشن كامل</span><span class="en">Full Case Study</span></span>
+          </div>
+          <div class="bcard-body">
+            <span class="bcard-teacher"><span class="ar">مهندس محمد مدبولي · برمجة وذكاء اصطناعي</span><span class="en">Eng. Mohamed Madbouly · Coding &amp; AI</span></span>
+            <h3 class="bcard-title"><span class="ar">ذا كود</span><span class="en">THE CODE</span></h3>
+            <p class="bcard-desc">
+              <span class="ar">نظام هوية سوشيال ميديا متكامل يجمع عالم البرمجة والذكاء الاصطناعي بإضاءة نيون خضراء وتكوين مستقبلي يرسخ حضور البراند بقوة في ذهن الطالب.</span>
+              <span class="en">A complete social media identity system blending programming and AI aesthetics with cyber-emerald lighting and bold futuristic direction.</span>
+            </p>
+            <div class="bcard-tags">
+              <span><span class="ar">هوية سوشيال</span><span class="en">Social Identity</span></span>
+              <span><span class="ar">برمجة وAI</span><span class="en">Coding &amp; AI</span></span>
+              <span><span class="ar">نظام بصري</span><span class="en">Visual System</span></span>
+            </div>
+            <div class="bcard-foot">
+              <span class="bcard-open"><span class="ar">استعراض البرزنتيشن كامل</span><span class="en">View Full Presentation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
+            </div>
+          </div>
+        </button>
+
         <button class="bcard" type="button" data-brand="under-control" style="--proj-c:#84ff1f">
           <div class="bcard-media">
             <img src="assets/img/brands/under-control/cover.webp" alt="الانجلش تحت السيطرة — مستر محمود مسعود" loading="lazy" decoding="async">
             <div class="bcard-top">
-              <span class="bcard-num">01</span>
+              <span class="bcard-num">03</span>
               <span class="bcard-cnt"><i></i><span class="ar">8 شرائح</span><span class="en">8 Slides</span></span>
             </div>
             <span class="bcard-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg><span class="ar">برزنتيشن كامل</span><span class="en">Full Case Study</span></span>
@@ -1223,7 +1277,7 @@ body.is-standalone .pwa-bar,body.is-standalone [data-install-trigger]{display:no
           <div class="bcard-media">
             <img src="assets/img/brands/prof-english/cover.webp" alt="بروف انجلش — مستر سيد مصطفى" loading="lazy" decoding="async">
             <div class="bcard-top">
-              <span class="bcard-num">02</span>
+              <span class="bcard-num">04</span>
               <span class="bcard-cnt"><i></i><span class="ar">8 شرائح</span><span class="en">8 Slides</span></span>
             </div>
             <span class="bcard-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg><span class="ar">برزنتيشن كامل</span><span class="en">Full Case Study</span></span>
@@ -1250,7 +1304,7 @@ body.is-standalone .pwa-bar,body.is-standalone [data-install-trigger]{display:no
           <div class="bcard-media">
             <img src="assets/img/brands/english-channel/cover.webp" alt="ذا انجلش تشانل — مستر سيد مصطفى" loading="lazy" decoding="async">
             <div class="bcard-top">
-              <span class="bcard-num">03</span>
+              <span class="bcard-num">05</span>
               <span class="bcard-cnt"><i></i><span class="ar">11 شريحة</span><span class="en">11 Slides</span></span>
             </div>
             <span class="bcard-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg><span class="ar">برزنتيشن كامل</span><span class="en">Full Case Study</span></span>
@@ -2381,6 +2435,8 @@ var tiltEl=document.querySelector('.hero-vis'),tiltRaf=0;
   (function(){
     var pv=document.getElementById('pview'); if(!pv) return;
     var BRANDS=[
+      {id:'now-showing',ar:'ناو شوينج — بطل فيلمه',en:'NOW SHOWING',subAr:'بوسترات سوشيال ميديا · موسم 2027',subEn:'Social Media Posters · Vol. 2027',count:12},
+      {id:'the-code',ar:'ذا كود',en:'THE CODE',subAr:'مهندس محمد مدبولي · برمجة وذكاء اصطناعي',subEn:'Eng. Mohamed Madbouly · Coding & AI',count:12},
       {id:'under-control',ar:'الانجلش تحت السيطرة',en:'UNDER CONTROL',subAr:'مستر محمود مسعود · موسم 2027',subEn:'Mr. Mahmoud Masoud · Season 2027',count:8},
       {id:'prof-english',ar:'بروف انجلش',en:'PROF ENGLISH',subAr:'مستر سيد مصطفى · موسم 2027',subEn:'Mr. Sayed Mostafa · Season 2027',count:8},
       {id:'english-channel',ar:'ذا انجلش تشانل',en:'THE ENGLISH CHANNEL',subAr:'مستر سيد مصطفى · بروف انجلش',subEn:'Mr. Sayed Mostafa · Prof English',count:11}
