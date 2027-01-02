@@ -1,0 +1,62 @@
+{
+  "id": "/?source=pwa",
+  "name": "ERAKY ADV — إبراهيم العراقي",
+  "short_name": "ERAKY ADV",
+  "description": "تصميم تعليمي احترافي للمدرسين والسناتر — أغلفة كتب، المدرس براند، وريلز سينمائية — BE BRAND .. NOT TREND",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#101013",
+  "theme_color": "#1a1a1c",
+  "categories": ["design", "education", "business"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "المدرس براند",
+      "short_name": "المدرس براند",
+      "url": "./#teacher-brand",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "عرض سينمائي لغلافك",
+      "short_name": "ريلز الأغلفة",
+      "url": "./#cinema-covers",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "معرض الأعمال",
+      "short_name": "الأعمال",
+      "url": "./#work",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "اطلب تصميمك الآن",
+      "short_name": "اطلب الآن",
+      "url": "./#order",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
